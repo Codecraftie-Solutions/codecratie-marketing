@@ -602,11 +602,6 @@ html.menu-open {
   gap: clamp(40px, 5vw, 56px);
 }
 .service-group-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  flex-wrap: wrap;
   margin-bottom: 14px;
 }
 .service-group-head h3 {
@@ -619,6 +614,7 @@ html.menu-open {
 .service-group-head p {
   color: var(--muted);
   font-size: 0.95rem;
+  margin-top: 4px;
 }
 .service-list h4 {
   font-size: 1.2rem;
