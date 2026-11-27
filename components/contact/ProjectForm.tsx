@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { budgets, formDefaults, serviceOptions, stages, timelines } from "@/lib/data/form";
 import { validateInquiry, type InquiryErrors } from "@/lib/contact/schema";
 import { Field, aria } from "@/components/ui/Field";
+import { site } from "@/lib/constants/site";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -87,7 +88,9 @@ export function ProjectForm() {
       </form>
       {status === "error" && (
         <div id="done" className="notice notice-fail" role="alert" tabIndex={-1} ref={(el) => el?.focus()} style={{ display: "block" }}>
-          <strong>Your inquiry wasn&apos;t sent.</strong> {message}
+          <strong>Your inquiry wasn&apos;t sent.</strong> {message} You can also message us on{" "}
+          <a href={site.whatsapp.url} rel="noopener">WhatsApp</a> or email{" "}
+          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
         </div>
       )}
     </>

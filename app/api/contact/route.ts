@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     if (err instanceof EmailNotConfiguredError)
-      return NextResponse.json({ ok: false, code: "not_configured", message: "We can't accept online submissions yet. Please try again later." }, { status: 503 });
+      return NextResponse.json({ ok: false, code: "not_configured", message: "Online submissions are not working right now." }, { status: 503 });
     console.error("contact: delivery failed"); // no submission data in logs
     return NextResponse.json({ ok: false, message: "We couldn't send your inquiry. Please try again." }, { status: 500 });
   }
