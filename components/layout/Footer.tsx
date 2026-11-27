@@ -31,6 +31,11 @@ export function Footer() {
           </span>
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
           <a href={site.whatsapp.url} rel="noopener">WhatsApp {site.whatsapp.display}</a>
+          {site.social.map((s) => (
+            <a key={s.url} href={s.url} rel="noopener">
+              {s.label}
+            </a>
+          ))}
         </address>
       </div>
       <div className="wrap footer-legal">

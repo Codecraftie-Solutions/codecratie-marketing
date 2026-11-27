@@ -18,5 +18,5 @@ export const site = {
     url: `https://wa.me/2348107278841?text=${encodeURIComponent("Hello Code-Craftie, I'd like to talk about a project.")}`,
   },
   /** Only add profiles that exist. */
-  social: [] as { label: string; url: string }[],
+  social: [{ label: "LinkedIn", url: "https://www.linkedin.com/company/codecraftie-solutions" }] as { label: string; url: string }[],
 };
