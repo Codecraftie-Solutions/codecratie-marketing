@@ -1,6 +1,6 @@
 export type Product = {
   name: string;
-  status: "Live" | "Open source" | "Building";
+  status: "Live" | "In testing" | "Open source" | "Building";
   what: string;
   who: string;
   url: string;
@@ -26,6 +26,14 @@ export const products: Product[] = [
     who: "Product teams who test changes to their site or app and want an answer they can act on. Free to start; Team is $29 a month, or self-host the open-source edition.",
     url: "https://experimentlab.codecraftie.com",
     linkLabel: "Open ExperimentLab",
+  },
+  {
+    name: "Pocket Money Coach",
+    status: "In testing",
+    what: "A money app for parents on tight budgets. It shows what they can spend until payday, finds support they may be owed, and explains bills and letters from a photo, in plain English.",
+    who: "Parents in the UK. No account or bank login, and everything is stored encrypted on the phone. In a closed test on Google Play before its public launch.",
+    url: "https://pocketmoneycoach.codecraftie.com",
+    linkLabel: "Visit Pocket Money Coach",
   },
   {
     name: "Atlas",
