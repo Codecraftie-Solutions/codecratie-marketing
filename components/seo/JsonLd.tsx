@@ -1,11 +1,11 @@
 import { site } from "@/lib/constants/site";
-import { founder } from "@/lib/data/content";
+import { founder, serviceGroups } from "@/lib/data/content";
 
 /** Only facts that are actually known: the registered name and address, no phone, founding date or headcount. */
 export function JsonLd() {
   const data = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${site.url}/#organization`,
     name: site.name,
     legalName: site.legalName,
@@ -23,6 +23,18 @@ export function JsonLd() {
     description: site.description,
     slogan: site.tagline,
     email: site.contactEmail,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services",
+      itemListElement: serviceGroups.map((g) => ({
+        "@type": "OfferCatalog",
+        name: g.title,
+        itemListElement: g.items.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", "@id": `${site.url}/#${s.id}`, name: s.title, description: s.text, url: `${site.url}/#${s.id}` },
+        })),
+      })),
+    },
     logo: `${site.url}/icon.svg`,
     founder: {
       "@type": "Person",
