@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/constants/site";
-import { academy, cta, founder, process, services } from "@/lib/data/content";
+import { academy, cta, founder, process, serviceGroups } from "@/lib/data/content";
 import { caseStudies } from "@/lib/data/work";
 import { products } from "@/lib/data/products";
 import { CaseStudy } from "@/components/work/CaseStudy";
@@ -48,20 +48,30 @@ export function Services() {
     <section className="section" id="services" aria-labelledby="services-h">
       <div className="wrap split">
         <div className="split-head">
-          <h2 id="services-h">What we build</h2>
+          <h2 id="services-h">What we do</h2>
           <p className="lede">
             Most of our clients arrive with a problem, not a specification. We work out what to build, build it, and
             keep it running.
           </p>
         </div>
-        <ul className="service-list">
-          {services.map((s) => (
-            <li key={s.title}>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
+        <div className="service-groups">
+          {serviceGroups.map((g) => (
+            <div key={g.title} className="service-group">
+              <div className="service-group-head">
+                <h3>{g.title}</h3>
+                <p>{g.intro}</p>
+              </div>
+              <ul className="service-list">
+                {g.items.map((s) => (
+                  <li key={s.id} id={s.id}>
+                    <h4>{s.title}</h4>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

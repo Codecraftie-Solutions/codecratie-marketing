@@ -71,6 +71,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
@@ -103,7 +104,8 @@ a:hover {
 }
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-weight: 700;
   color: var(--ink);
   text-wrap: balance;
@@ -595,6 +597,35 @@ html.menu-open {
 }
 
 /* ── Services ─────────────────────────────────────────────────────────── */
+.service-groups {
+  display: grid;
+  gap: clamp(40px, 5vw, 56px);
+}
+.service-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.service-group-head h3 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.service-group-head p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.service-list h4 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 24;
+}
 .service-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
