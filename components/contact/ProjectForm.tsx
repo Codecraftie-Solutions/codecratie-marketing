@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { budgets, formDefaults, services, stages, timelines } from "@/lib/data/form";
+import { budgets, formDefaults, serviceOptions, stages, timelines } from "@/lib/data/form";
 import { validateInquiry, type InquiryErrors } from "@/lib/contact/schema";
 import { Field, aria } from "@/components/ui/Field";
 
@@ -62,7 +62,12 @@ export function ProjectForm() {
           <select id="stage" name="stage" defaultValue={formDefaults.stage} {...aria("stage", e.stage)}>{stages.map((o) => <option key={o}>{o}</option>)}</select>
         </Field>
         <Field id="service" label="Service" error={e.service}>
-          <select id="service" name="service" defaultValue={formDefaults.service} {...aria("service", e.service)}>{services.map((o) => <option key={o}>{o}</option>)}</select>
+          <select id="service" name="service" defaultValue={formDefaults.service} {...aria("service", e.service)}>
+            {serviceOptions.map((g) => (
+              <optgroup key={g.label} label={g.label}>{g.options.map((o) => <option key={o}>{o}</option>)}</optgroup>
+            ))}
+            <option>Not sure</option>
+          </select>
         </Field>
         <Field id="timeline" label="Timeline" error={e.timeline}>
           <select id="timeline" name="timeline" defaultValue={formDefaults.timeline} {...aria("timeline", e.timeline)}>{timelines.map((o) => <option key={o}>{o}</option>)}</select>
