@@ -100,7 +100,7 @@ export const serviceGroups: ServiceGroup[] = [
       {
         id: "team",
         title: "Work with your team",
-        text: "When your project needs more hands, we add engineers we have trained and worked with, and we stay responsible for the result.",
+        text: "Already have developers? We work alongside them on a defined piece of work, with engineers we have trained, and stay responsible for the result.",
       },
     ],
   },
