@@ -43,7 +43,7 @@ export const serviceGroups: ServiceGroup[] = [
       {
         id: "ecommerce",
         title: "E-commerce and Shopify",
-        text: "Online shops with Paystack checkout, and Shopify stores customised and connected to your stock, delivery and the channels you sell on.",
+        text: "Online shops with Paystack checkout, and connections between your Shopify store, your stock and the channels you sell on.",
       },
       {
         id: "back-ends",
