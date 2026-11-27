@@ -30,6 +30,7 @@ export function Footer() {
             {a.locality}, {a.region}, {a.country}
           </span>
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          <a href={site.whatsapp.url} rel="noopener">WhatsApp {site.whatsapp.display}</a>
         </address>
       </div>
       <div className="wrap footer-legal">

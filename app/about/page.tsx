@@ -53,6 +53,12 @@ export default function Page() {
                 <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
               </dd>
             </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd>
+                <a href={site.whatsapp.url} rel="noopener">{site.whatsapp.display}</a>
+              </dd>
+            </div>
           </dl>
         </div>
       </section>

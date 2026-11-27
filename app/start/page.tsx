@@ -20,7 +20,9 @@ export default function Page() {
         <div className="wrap form-wrap">
           <ProjectForm />
           <p className="muted" id="contact">
-            Prefer email? Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+            Prefer to talk first? Message us on{" "}
+            <a href={site.whatsapp.url} rel="noopener">WhatsApp ({site.whatsapp.display})</a> or write to{" "}
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
           </p>
         </div>
       </section>

@@ -12,6 +12,11 @@ export const site = {
   /** null until supplied via env. UI hides anything that depends on it. */
   careerLaunchUrl: process.env.NEXT_PUBLIC_CAREER_LAUNCH_URL || null,
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@codecraftie.com",
+  /** WhatsApp only: not published as a phone line. */
+  whatsapp: {
+    display: "+234 810 727 8841",
+    url: `https://wa.me/2348107278841?text=${encodeURIComponent("Hello Code-Craftie, I'd like to talk about a project.")}`,
+  },
   /** Only add profiles that exist. */
   social: [] as { label: string; url: string }[],
 };

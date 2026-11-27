@@ -191,6 +191,9 @@ export function Cta() {
           <Link className="btn btn-on-dark" href="/start">
             Start a project
           </Link>
+          <a className="btn btn-ghost-dark" href={site.whatsapp.url} rel="noopener">
+            Chat on WhatsApp
+          </a>
           <a className="btn btn-ghost-dark" href={`mailto:${site.contactEmail}`}>
             Email us
           </a>

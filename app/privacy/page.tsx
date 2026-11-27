@@ -24,7 +24,8 @@ export default function Page() {
         <h2>What we collect</h2>
         <p>
           When you send a project inquiry, we receive what you type into the form: your name, email address, and, if
-          you fill them in, your company, phone number, and the details of your project, timeline and budget.
+          you fill them in, your company, phone number, and the details of your project, timeline and budget. If you
+          message us on WhatsApp instead, we receive your WhatsApp name, number and what you write.
         </p>
         <p>
           We do not use analytics or advertising trackers on this website. Like any website, our hosting provider
@@ -41,7 +42,8 @@ export default function Page() {
         <h2>Who else sees it</h2>
         <p>
           Your inquiry is delivered to us by email, so it passes through our hosting and email providers. They handle
-          it only to provide those services to us.
+          it only to provide those services to us. Messages sent on WhatsApp are carried by WhatsApp (Meta) under its
+          own terms and privacy policy.
         </p>
 
         <h2>How long we keep it</h2>
