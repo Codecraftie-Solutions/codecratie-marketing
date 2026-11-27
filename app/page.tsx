@@ -4,7 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { Academy, Cta, Founder, Process, ProductsStrip, SelectedWork, Services } from "@/components/home/Sections";
 
 export const metadata = pageMetadata({
-  title: `Software Development Studio in Lagos | ${site.name}`,
+  title: `Software Design, Development and Consulting in Lagos | ${site.name}`,
   description: site.description,
   path: "/",
   absolute: true,

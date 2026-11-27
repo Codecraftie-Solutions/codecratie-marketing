@@ -11,7 +11,7 @@ export const navigation = [
 export const hero = {
   title: "We build the software your business runs on.",
   sub:
-    "Code-Craftie Solutions is a software studio in Lagos. We design, build and look after web apps, mobile apps and business systems, and we run products of our own.",
+    "Code-Craftie Solutions is a software studio in Lagos. We design, build and look after websites, web and mobile apps and business systems, advise teams on technology, and run products of our own.",
   primary: "Start a project",
   secondary: "See our work",
 };

@@ -7,7 +7,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.codecraftie.com").replace(/\/+$/, ""),
   tagline: "We build the software your business runs on.",
   description:
-    "Code-Craftie Solutions is a software studio in Lagos. We design, build and look after web apps, mobile apps and business systems for businesses, and run products of our own.",
+    "Code-Craftie Solutions is a software studio in Lagos. We design, build and look after websites, web and mobile apps and business systems, and advise teams on technology.",
   academyUrl: "https://academy.codecraftie.com/",
   /** null until supplied via env. UI hides anything that depends on it. */
   careerLaunchUrl: process.env.NEXT_PUBLIC_CAREER_LAUNCH_URL || null,
