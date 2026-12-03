@@ -973,6 +973,29 @@ html.menu-open {
 .footer-grid ul a:hover {
   color: var(--accent);
 }
+.site-footer .social {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+.site-footer .social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.15s, border-color 0.15s;
+}
+.site-footer .social a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.site-footer .social svg {
+  width: 18px;
+  height: 18px;
+}
 .site-footer address {
   font-style: normal;
   display: grid;

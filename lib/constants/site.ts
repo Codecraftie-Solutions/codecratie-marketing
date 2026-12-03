@@ -18,5 +18,9 @@ export const site = {
     url: `https://wa.me/2348107278841?text=${encodeURIComponent("Hello Code-Craftie, I'd like to talk about a project.")}`,
   },
   /** Only add profiles that exist. */
-  social: [{ label: "LinkedIn", url: "https://www.linkedin.com/company/codecraftie-solutions" }] as { label: string; url: string }[],
+  social: [
+    { network: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/company/codecraftie-solutions" },
+    { network: "instagram", label: "Instagram", url: "https://www.instagram.com/codecraftiehq/" },
+    // { network: "facebook", label: "Facebook", url: "https://www.facebook.com/…" },
+  ] as { network: "linkedin" | "instagram" | "facebook"; label: string; url: string }[],
 };
