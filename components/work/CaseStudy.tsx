@@ -37,7 +37,8 @@ function Visual({ media }: { media: Media }) {
 /** One project: what it is, then the facts as a short list a reader can scan. */
 export function CaseStudy({ study, heading = "h3", detailed = false }: { study: Study; heading?: "h2" | "h3"; detailed?: boolean }) {
   const H = heading;
-  const facts = detailed ? study.facts : study.facts.slice(0, 2);
+  // The homepage shows the summary only; the full write-up lives on /work.
+  const facts = detailed ? study.facts : [];
   return (
     <article className="case" id={study.slug}>
       <div className="case-visual" data-reveal="wipe">
@@ -49,7 +50,7 @@ export function CaseStudy({ study, heading = "h3", detailed = false }: { study: 
         </p>
         <H>{study.name}</H>
         <p className="case-summary">{study.summary}</p>
-        <dl className="facts">
+        {(facts.length > 0 || detailed) && <dl className="facts">
           {facts.map((f) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
@@ -62,12 +63,19 @@ export function CaseStudy({ study, heading = "h3", detailed = false }: { study: 
               <dd>{study.stack.join(", ")}</dd>
             </div>
           )}
-        </dl>
-        {study.url && (
-          <a className="text-link" href={study.url} rel="noopener">
-            Visit {study.name}
-          </a>
-        )}
+        </dl>}
+        <div className="case-links">
+          {!detailed && (
+            <a className="text-link" href={`/work#${study.slug}`}>
+              How we built {study.name}
+            </a>
+          )}
+          {study.url && (
+            <a className="text-link" href={study.url} rel="noopener">
+              Visit {study.name}
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
