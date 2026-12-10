@@ -85,6 +85,39 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "BullMQ and Redis", "Paystack", "Docker"],
   },
   {
+    slug: "shaida",
+    name: "Shaida",
+    client: "Own product",
+    kind: "Backup restore testing",
+    summary:
+      "Restores every server backup into a throwaway copy each night and counts every table, so a team knows its backups work before the day it needs one. Copies are encrypted and kept in the owner's own storage, and agencies get a monthly report to share with their clients.",
+    url: "https://shaida.codecraftie.com",
+    media: {
+      kind: "image",
+      src: "/work/shaida/restore-register.jpg",
+      alt: "The Shaida home page: a backup is only real once it has been restored, above an example month of nightly restore results",
+    },
+    facts: [
+      {
+        label: "Problem",
+        text: "Most backups are never restored. A job can report success while the dump is empty, the backup may only restore on an old database version, and an off-site copy can quietly stop weeks before anyone needs it.",
+      },
+      {
+        label: "What we built",
+        text: "An open-source agent that backs up each database and upload folder, encrypts the copies with the owner's public key and sends them to their own S3, R2 or B2 bucket. Every night it restores the newest backup on the production database image and checks every table against the counts taken at backup time. Shaida Cloud shows the results, alerts on failures, and produces a Recovery Score and a monthly report with the agency's logo.",
+      },
+      {
+        label: "The hard part",
+        text: "Proving a restore without ever seeing the data. Backups are locked with a key only the owner holds, the agent opens no ports, and the report it sends out carries table names and row counts, never data or keys.",
+      },
+      {
+        label: "Result",
+        text: "It runs on our own production servers, restoring and checking every app's backup every night. The agent is open source under Apache 2.0, with support for PostgreSQL, MySQL, MariaDB and MongoDB.",
+      },
+    ],
+    stack: ["Bash", "Python", "React", "Docker", "age encryption", "S3, R2 and B2 storage"],
+  },
+  {
     slug: "wdni",
     name: "WDNI Mobility",
     client: "Women Drive Nigeria Initiative",
