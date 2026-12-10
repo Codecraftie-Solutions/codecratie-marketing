@@ -36,12 +36,12 @@ export const products: Product[] = [
     linkLabel: "Visit Pocket Money Coach",
   },
   {
-    name: "Atlas",
+    name: "Shaida",
     status: "Open source",
-    what: "Encrypted off-site backups, restore checks and diagnostics for apps that run in Docker. It backs up our own products.",
-    who: "Teams running their own servers who need backups they have actually tested.",
-    url: "https://github.com/ignatius22/atlas",
-    linkLabel: "View on GitHub",
-    more: { url: "https://cloud.codecraftie.com", label: "Atlas Cloud", note: "Hosted dashboard, private beta" },
+    what: "Restores your server backups every night and checks that every table came back, so you know a backup works before you need it. Copies are encrypted and kept in your own storage, readable only by you. It checks the backups of our own products.",
+    who: "Agencies and teams running apps in Docker on their own servers. Run the agent yourself for free, or we set it up and send you and each client a monthly report with your logo.",
+    url: "https://shaida.codecraftie.com",
+    linkLabel: "Visit Shaida",
+    more: { url: "https://github.com/ignatius22/atlas", label: "Source on GitHub", note: "Apache 2.0" },
   },
 ];

@@ -5,7 +5,7 @@ import { Cta } from "@/components/home/Sections";
 
 export const metadata = pageMetadata({
   title: "Products",
-  description: "Software Code-Craftie Solutions builds and runs itself: CatalogFlow, ExperimentLab, Pocket Money Coach and Atlas.",
+  description: "Software Code-Craftie Solutions builds and runs itself: CatalogFlow, ExperimentLab, Pocket Money Coach and Shaida.",
   path: "/products",
 });
 
