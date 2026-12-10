@@ -1,7 +1,7 @@
 import { site } from "@/lib/constants/site";
 import { pageMetadata } from "@/lib/utils/metadata";
 import { Hero } from "@/components/home/Hero";
-import { Academy, Cta, Founder, Process, ProductsStrip, SelectedWork, Services } from "@/components/home/Sections";
+import { Academy, Clients, Cta, Founder, Process, ProductsStrip, SelectedWork, Services } from "@/components/home/Sections";
 
 export const metadata = pageMetadata({
   title: `Software Design, Development and Consulting in Lagos | ${site.name}`,
@@ -14,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Clients />
       <SelectedWork />
       <Services />
       <Process />

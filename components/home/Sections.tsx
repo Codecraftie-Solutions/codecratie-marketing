@@ -6,6 +6,26 @@ import { caseStudies } from "@/lib/data/work";
 import { products } from "@/lib/data/products";
 import { CaseStudy } from "@/components/work/CaseStudy";
 
+/** Client names straight from the case studies, so the list only ever shows real work. */
+export function Clients() {
+  const clients = caseStudies.filter((s) => s.client !== "Own product");
+  if (!clients.length) return null;
+  return (
+    <div className="clients">
+      <div className="wrap clients-inner">
+        <p id="clients-label">Built for</p>
+        <ul aria-labelledby="clients-label">
+          {clients.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/work#${s.slug}`}>{s.client}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export function SelectedWork() {
   const [lead, ...rest] = caseStudies;
   return (
