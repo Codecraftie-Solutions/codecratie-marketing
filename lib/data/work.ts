@@ -67,7 +67,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A/B tests and feature flags for product teams. Instead of a table of p-values, each experiment says in plain words whether a variant won, how sure it is and how many more visitors it needs, and checks every variant against Google's page-speed budgets before anyone ships it.",
     url: "https://experimentlab.codecraftie.com",
-    media: { kind: "image", src: "/work/experimentlab/results.jpg", alt: "An ExperimentLab results page: the verdict in plain words, the likely range of the change, and page speed for each variant" },
+    media: { kind: "image", src: "/work/experimentlab/results-verdict.jpg", alt: "An ExperimentLab results page: the verdict in plain words, the likely range of the change, and results for each variant" },
     facts: [
       {
         label: "Problem",
@@ -92,7 +92,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Seat booking for scheduled intercity trips driven by verified women drivers, run by the Workbridge Empowerment Foundation with FEDAN and NITT. Passengers find a route, pick a seat, pay, and share their trip live with family.",
     url: "https://wdni.ng",
-    media: { kind: "image", src: "/work/wdni/home.jpg", alt: "The WDNI Mobility home page, with the trip search form" },
+    media: { kind: "image", src: "/work/wdni/seat-search.jpg", alt: "The WDNI Mobility seat search: boarding terminal, destination and travel date" },
     facts: [
       {
         label: "What it does",
@@ -113,7 +113,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "The website for Sunivera Logistics, a business execution partner for organisations in Africa: procurement, compliance, projects, workforce, technology and logistics under one accountable owner.",
     url: "https://suniveralogisticsltd.com",
-    media: { kind: "image", src: "/work/sunivera/home.jpg", alt: "The Sunivera Logistics home page: We turn requirements into reliable execution" },
+    media: { kind: "image", src: "/work/sunivera/home-hero.jpg", alt: "The Sunivera Logistics home page: We turn requirements into reliable execution" },
     facts: [
       {
         label: "What it does",
@@ -134,7 +134,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A property search that starts from where you need to be. Buyers and renters enter their workplace, a school, a hospital or any address, and see homes within the distance they choose.",
     url: "https://www.sand2keys.com",
-    media: { kind: "image", src: "/work/sand2keys/home.jpg", alt: "The Sand2Keys home page with its proximity search" },
+    media: { kind: "image", src: "/work/sand2keys/home-search.jpg", alt: "The Sand2Keys home page with its proximity search" },
     facts: [
       {
         label: "What it does",
