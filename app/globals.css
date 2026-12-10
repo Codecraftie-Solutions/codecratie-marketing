@@ -348,6 +348,9 @@ h3 {
   margin-top: 28px;
   width: 100%;
 }
+.mobile-menu .btn-secondary {
+  margin-top: 12px;
+}
 html.menu-open {
   overflow: hidden;
 }

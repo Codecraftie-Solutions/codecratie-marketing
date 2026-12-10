@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { navigation } from "@/lib/data/content";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { site } from "@/lib/constants/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -76,6 +77,11 @@ export function Header() {
             <Link className="btn btn-primary" href="/start">
               Start a project
             </Link>
+          </li>
+          <li>
+            <a className="btn btn-secondary" href={site.whatsapp.url} rel="noopener">
+              Chat on WhatsApp
+            </a>
           </li>
         </ul>
       </nav>
