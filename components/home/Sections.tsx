@@ -120,7 +120,8 @@ export function Process() {
 }
 
 export function ProductsStrip() {
-  const [featured, ...others] = products;
+  const featured = products.filter((p) => p.feature);
+  const others = products.filter((p) => !p.feature);
   return (
     <section className="section" aria-labelledby="products-h">
       <div className="wrap">
@@ -131,35 +132,52 @@ export function ProductsStrip() {
             real customers.
           </p>
         </div>
-        {featured && (
-          <article className="product-feature">
-            {featured.showcase && (
-              <div className="reels" data-reveal="wipe">
-                {featured.showcase.map((r) => (
-                  <div className="reel" key={r.src}>
-                    <Image src={r.src} alt={r.alt} fill sizes="(max-width: 800px) 30vw, 180px" />
+        <div className="product-features">
+          {featured.map((p) => {
+            const v = p.feature!.visual;
+            return (
+              <article className="product-feature" key={p.name}>
+                {v.kind === "reels" ? (
+                  <div className="reels" data-reveal="wipe">
+                    {v.items.map((r) => (
+                      <div className="reel" key={r.src}>
+                        <Image src={r.src} alt={r.alt} fill sizes="(max-width: 820px) 30vw, 170px" />
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
-            <div className="product-feature-text">
-              <div className="product-top">
-                <h3>{featured.name}</h3>
-                <span className="status">{featured.status}</span>
-              </div>
-              <p className="product-feature-what">{featured.what}</p>
-              <p className="muted">{featured.who}</p>
-              <div className="product-links">
-                <a className="btn btn-primary" href={featured.url} rel="noopener">
-                  {featured.linkLabel}
-                </a>
-                <Link className="text-link" href={`/work#catalogflow`}>
-                  How we built it
-                </Link>
-              </div>
-            </div>
-          </article>
-        )}
+                ) : (
+                  <div className="shot" data-reveal="wipe">
+                    <Image src={v.src} alt={v.alt} fill sizes="(max-width: 820px) 100vw, 560px" />
+                  </div>
+                )}
+                <div className="product-feature-text">
+                  <div className="product-top">
+                    <h3>{p.name}</h3>
+                    <span className="status">{p.status}</span>
+                  </div>
+                  <p className="product-feature-what">{p.what}</p>
+                  <p className="muted">{p.who}</p>
+                  <div className="product-links">
+                    <a className="btn btn-primary" href={p.url} rel="noopener">
+                      {p.linkLabel}
+                    </a>
+                    {p.feature!.caseStudy && (
+                      <Link className="text-link" href={`/work#${p.feature!.caseStudy}`}>
+                        How we built it
+                      </Link>
+                    )}
+                    {p.more && (
+                      <span className="product-more">
+                        <a href={p.more.url} rel="noopener">{p.more.label}</a>
+                        {p.more.note && <span className="muted"> · {p.more.note}</span>}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
         {others.length > 0 && (
           <div className="other-projects">
             <h3>Other projects</h3>

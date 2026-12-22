@@ -9,8 +9,14 @@ export type Product = {
   more?: { url: string; label: string; note?: string };
   /** One line for the homepage's "Other projects" list. */
   short?: string;
-  /** Sample output for the featured product on the homepage. */
-  showcase?: { src: string; alt: string }[];
+  /** Set for the products the homepage features side by side; the rest go in "Other projects". */
+  feature?: {
+    visual:
+      | { kind: "reels"; items: { src: string; alt: string }[] }
+      | { kind: "shot"; src: string; alt: string };
+    /** Slug of the matching case study on /work, if there is one. */
+    caseStudy?: string;
+  };
 };
 
 /** Products Code-Craftie Solutions builds and runs itself. */
@@ -22,11 +28,17 @@ export const products: Product[] = [
     who: "Shops and estate agents who sell from their phone, with or without an online store. Free to start; Pro is ₦15,000 a month.",
     url: "https://catalogflow.codecraftie.com",
     linkLabel: "Open CatalogFlow",
-    showcase: [
-      { src: "/work/catalogflow/nka-studio-gallery-poster.jpg", alt: "A CatalogFlow video for a fashion label: a two-piece set at ₦38,500, down from ₦45,000" },
-      { src: "/work/catalogflow/amara-leather-flash-sale.jpg", alt: "A CatalogFlow flash-sale video for a leather bag at ₦54,000" },
-      { src: "/work/catalogflow/iggy-homes-property-tour.jpg", alt: "A CatalogFlow Property Tour video for a duplex to let" },
-    ],
+    feature: {
+      visual: {
+        kind: "reels",
+        items: [
+          { src: "/work/catalogflow/nka-studio-gallery-poster.jpg", alt: "A CatalogFlow video for a fashion label: a two-piece set at ₦38,500, down from ₦45,000" },
+          { src: "/work/catalogflow/amara-leather-flash-sale.jpg", alt: "A CatalogFlow flash-sale video for a leather bag at ₦54,000" },
+          { src: "/work/catalogflow/iggy-homes-property-tour.jpg", alt: "A CatalogFlow Property Tour video for a duplex to let" },
+        ],
+      },
+      caseStudy: "catalogflow",
+    },
   },
   {
     name: "ExperimentLab",
@@ -55,5 +67,13 @@ export const products: Product[] = [
     url: "https://shaida.codecraftie.com",
     linkLabel: "Visit Shaida",
     more: { url: "https://github.com/ignatius22/atlas", label: "Source on GitHub", note: "Apache 2.0" },
+    feature: {
+      visual: {
+        kind: "shot",
+        src: "/work/shaida/restore-register.jpg",
+        alt: "The Shaida home page: a backup is only real once it has been restored, above an example month of nightly restore results",
+      },
+      caseStudy: "shaida",
+    },
   },
 ];
