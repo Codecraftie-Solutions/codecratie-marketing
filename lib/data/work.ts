@@ -29,7 +29,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Own product",
     kind: "SaaS for shops and estate agents",
     summary:
-      "Turns a photo and a price into a short, voiced video and posts it to Instagram and the WhatsApp status, where buyers order or book an inspection. Built for Nigerian shops and estate agents who sell from their phone and have no time to edit video.",
+      "Turns a photo and a price into a short, voiced video, posts it to the merchant's Instagram and makes it ready to share to WhatsApp Status in one tap, so buyers can order or book an inspection. Built for Nigerian shops and estate agents who sell from their phone and have no time to edit video.",
     url: "https://catalogflow.codecraftie.com",
     media: {
       kind: "reels",
@@ -46,7 +46,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: "What we built",
-        text: "A web app where merchants add listings from their phone (or bring in Shopify, a feed or a spreadsheet). It renders branded videos with voiceover and licensed music, including a Property Tour for agents, publishes them to Instagram, shares them to the WhatsApp status, and gives every merchant a shop page that ends in a WhatsApp message. Free and Pro plans are billed through Paystack.",
+        text: "A web app where merchants add listings from their phone (or bring in Shopify, a feed or a spreadsheet). It renders branded videos with voiceover and licensed music, including a Property Tour for agents, publishes them to the merchant's connected Instagram account, prepares each one with its price and an order link to share to WhatsApp Status in one tap, and gives every merchant a shop page that ends in a WhatsApp message. Free and Pro plans are billed through Paystack.",
       },
       {
         label: "The hard part",

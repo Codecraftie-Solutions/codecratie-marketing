@@ -14,7 +14,7 @@ export const products: Product[] = [
   {
     name: "CatalogFlow",
     status: "Live",
-    what: "Turns a photo and a price into a short voiced video, posts it to Instagram and the WhatsApp status, and sends buyers to WhatsApp to order or book an inspection.",
+    what: "Turns a photo and a price into a short voiced video. It posts the video to your Instagram once you connect it, gets it ready to share to your WhatsApp Status in one tap, and sends buyers to WhatsApp to order or book an inspection.",
     who: "Shops and estate agents who sell from their phone, with or without an online store. Free to start; Pro is ₦15,000 a month.",
     url: "https://catalogflow.codecraftie.com",
     linkLabel: "Open CatalogFlow",
