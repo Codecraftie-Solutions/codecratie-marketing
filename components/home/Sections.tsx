@@ -120,38 +120,69 @@ export function Process() {
 }
 
 export function ProductsStrip() {
+  const [featured, ...others] = products;
   return (
     <section className="section" aria-labelledby="products-h">
-      <div className="wrap split">
-        <div className="split-head">
+      <div className="wrap">
+        <div className="products-head">
           <h2 id="products-h">We run our own products too</h2>
           <p className="lede">
             Building and operating our own software keeps us honest about what it takes to keep something working for
             real customers.
           </p>
         </div>
-        <ul className="product-list">
-          {products.map((p) => (
-            <li key={p.name}>
+        {featured && (
+          <article className="product-feature">
+            {featured.showcase && (
+              <div className="reels" data-reveal="wipe">
+                {featured.showcase.map((r) => (
+                  <div className="reel" key={r.src}>
+                    <Image src={r.src} alt={r.alt} fill sizes="(max-width: 800px) 30vw, 180px" />
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="product-feature-text">
               <div className="product-top">
-                <h3>{p.name}</h3>
-                <span className="status">{p.status}</span>
+                <h3>{featured.name}</h3>
+                <span className="status">{featured.status}</span>
               </div>
-              <p>{p.what}</p>
+              <p className="product-feature-what">{featured.what}</p>
+              <p className="muted">{featured.who}</p>
               <div className="product-links">
-                <a className="text-link" href={p.url} rel="noopener">
-                  {p.linkLabel}
+                <a className="btn btn-primary" href={featured.url} rel="noopener">
+                  {featured.linkLabel}
                 </a>
-                {p.more && (
-                  <span className="product-more">
-                    <a href={p.more.url} rel="noopener">{p.more.label}</a>
-                    {p.more.note && <span className="muted"> · {p.more.note}</span>}
-                  </span>
-                )}
+                <Link className="text-link" href={`/work#catalogflow`}>
+                  How we built it
+                </Link>
               </div>
-            </li>
-          ))}
-        </ul>
+            </div>
+          </article>
+        )}
+        {others.length > 0 && (
+          <div className="other-projects">
+            <h3>Other projects</h3>
+            <ul>
+              {others.map((p) => (
+                <li key={p.name}>
+                  <div className="product-top">
+                    <h4>
+                      <a href={p.url} rel="noopener">
+                        {p.name}
+                      </a>
+                    </h4>
+                    <span className="status">{p.status}</span>
+                  </div>
+                  <p>{p.short ?? p.what}</p>
+                </li>
+              ))}
+            </ul>
+            <Link className="text-link" href="/products">
+              All our products
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
