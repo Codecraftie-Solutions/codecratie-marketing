@@ -6,6 +6,7 @@ import { caseStudies } from "@/lib/data/work";
 import { products } from "@/lib/data/products";
 import { CaseStudy } from "@/components/work/CaseStudy";
 import { Mark } from "@/components/brand/Logo";
+import { ReelVideo } from "@/components/home/ReelVideo";
 
 /** Client names straight from the case studies, so the list only ever shows real work. */
 export function Clients() {
@@ -146,6 +147,7 @@ export function ProductsStrip() {
                     {v.items.map((r) => (
                       <div className="reel" key={r.src}>
                         <Image src={r.src} alt={r.alt} fill sizes="(max-width: 820px) 30vw, 170px" />
+                        {r.video && <ReelVideo src={r.video} />}
                       </div>
                     ))}
                   </div>
