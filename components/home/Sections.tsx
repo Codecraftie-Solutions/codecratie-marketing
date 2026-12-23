@@ -5,6 +5,7 @@ import { academy, cta, founder, process, serviceGroups } from "@/lib/data/conten
 import { caseStudies } from "@/lib/data/work";
 import { products } from "@/lib/data/products";
 import { CaseStudy } from "@/components/work/CaseStudy";
+import { Mark } from "@/components/brand/Logo";
 
 /** Client names straight from the case studies, so the list only ever shows real work. */
 export function Clients() {
@@ -73,6 +74,9 @@ export function Services() {
             Most of our clients arrive with a problem, not a specification. We work out what to build, build it, and
             keep it running.
           </p>
+          <div className="services-mark">
+            <Mark size={240} />
+          </div>
         </div>
         <div className="service-groups">
           {serviceGroups.map((g) => (

@@ -674,6 +674,20 @@ html.menu-open {
 }
 
 /* ── Services ─────────────────────────────────────────────────────────── */
+.services-mark {
+  margin-top: clamp(40px, 6vw, 72px);
+  color: var(--ink);
+  line-height: 0;
+}
+.services-mark .mark {
+  width: clamp(160px, 18vw, 240px);
+  height: auto;
+}
+@media (max-width: 880px) {
+  .services-mark {
+    display: none;
+  }
+}
 .service-groups {
   display: grid;
   gap: clamp(40px, 5vw, 56px);
