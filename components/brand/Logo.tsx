@@ -15,7 +15,7 @@ export function Mark({ size = 32, title }: { size?: number; title?: string }) {
       focusable="false"
     >
       {title && <title>{title}</title>}
-      <path d="M42.6 18.1A20 20 0 1 0 42.6 45.9" fill="none" stroke="currentColor" strokeWidth="11" />
+      <path d="M42.6 18.1A20 20 0 1 0 42.6 45.9" pathLength={100} fill="none" stroke="currentColor" strokeWidth="11" />
       <rect className="mark-dash" x="45" y="27" width="16" height="10" />
     </svg>
   );

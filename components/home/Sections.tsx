@@ -74,7 +74,7 @@ export function Services() {
             Most of our clients arrive with a problem, not a specification. We work out what to build, build it, and
             keep it running.
           </p>
-          <div className="services-mark">
+          <div className="services-mark" data-reveal="mark">
             <Mark size={240} />
           </div>
         </div>
@@ -108,7 +108,7 @@ export function Process() {
         <h2 id="process-h">How a project runs</h2>
         <ol className="steps" data-reveal="steps">
           {process.map((p, i) => (
-            <li key={p.title}>
+            <li key={p.title} data-reveal="step">
               <span className="step-n" aria-hidden="true">
                 {i + 1}
               </span>

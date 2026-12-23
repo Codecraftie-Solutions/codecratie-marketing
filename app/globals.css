@@ -1429,6 +1429,64 @@ html.reveal-ready .case-visual .reel:nth-child(3) {
   }
 }
 
+/* Phones: the steps stack, so the line runs down the left from one number to
+   the next, each segment drawing as its step scrolls into view. */
+@media (max-width: 560px) {
+  .steps li,
+  .steps li + li,
+  .steps li:nth-child(3) {
+    padding-left: 56px;
+  }
+  .steps .step-n {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+  }
+  .steps h3 {
+    padding-top: 6px;
+  }
+  html.reveal-ready .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    width: 2px;
+    height: calc(100% + 4px);
+    background: var(--accent);
+    transform-origin: top;
+    transition: transform 0.9s 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  html.reveal-ready .steps li:not(.in)::after {
+    transform: scaleY(0);
+  }
+  html.reveal-ready .steps .step-n {
+    transition: background-color 0.4s, color 0.4s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  html.reveal-ready .steps li:not(.in) .step-n {
+    background: var(--line);
+    color: var(--muted);
+    transform: scale(0.85);
+  }
+}
+
+/* Services: the hyphen slides into the big C, like the header logo on load. */
+html.reveal-ready [data-reveal="mark"] .mark-dash {
+  transition: transform 0.9s 0.2s cubic-bezier(0.3, 1.5, 0.45, 1), opacity 0.5s 0.2s;
+}
+html.reveal-ready [data-reveal="mark"]:not(.in) .mark-dash {
+  transform: translateX(22px);
+  opacity: 0;
+}
+html.reveal-ready [data-reveal="mark"] path {
+  transition: stroke-dashoffset 1s cubic-bezier(0.6, 0, 0.2, 1);
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+html.reveal-ready [data-reveal="mark"]:not(.in) path {
+  stroke-dashoffset: 100;
+}
+
 html.reveal-ready [data-reveal="pop"] {
   transition: transform 0.8s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
