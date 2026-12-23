@@ -46,7 +46,7 @@ export function SelectedWork() {
           {rest.map((s) => (
             <li key={s.slug}>
               <Link href={`/work#${s.slug}`} className="case-card">
-                <div className="shot" data-reveal="wipe">
+                <div className="shot" data-reveal="wipe" data-vt style={{ viewTransitionName: `case-${s.slug}` }}>
                   {s.media.kind === "image" && (
                     <Image src={s.media.src} alt={s.media.alt} fill sizes="(max-width: 800px) 100vw, 380px" />
                   )}

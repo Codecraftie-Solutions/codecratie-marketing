@@ -41,7 +41,7 @@ export function CaseStudy({ study, heading = "h3", detailed = false }: { study: 
   const facts = detailed ? study.facts : [];
   return (
     <article className="case" id={study.slug}>
-      <div className="case-visual" data-reveal="wipe">
+      <div className="case-visual" data-reveal="wipe" data-vt style={{ viewTransitionName: `case-${study.slug}` }}>
         <Visual media={study.media} />
       </div>
       <div className="case-text">

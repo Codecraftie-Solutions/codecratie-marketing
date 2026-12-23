@@ -1507,6 +1507,38 @@ html.reveal-ready [data-reveal="pop"]:not(.in) {
   transform: scale(0.6);
 }
 
+/* Page transitions (View Transitions API, started by PageTransitions.tsx).
+   The header stays put, the old page fades out, the new one rises in, and a
+   case study's picture glides from its homepage card to its place on /work. */
+.site-header {
+  view-transition-name: site-header;
+}
+html.vt-nav [data-reveal],
+html.vt-nav [data-reveal] * {
+  transition: none !important;
+}
+::view-transition-old(root) {
+  animation: vt-out 0.18s ease-in both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.4s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.motion *,
   html.reveal-ready * {
