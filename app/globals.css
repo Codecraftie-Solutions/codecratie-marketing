@@ -1615,13 +1615,113 @@ html.vt-nav [data-reveal] * {
 .bulb.blue {
   --c: #9db0ff;
 }
-html.motion .bulb {
-  animation: twinkle 1.6s var(--d) ease-in-out infinite alternate;
+/* The sky layer sits behind the hero content. */
+.festive-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
-@keyframes twinkle {
+.hero > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.star {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  opacity: 0.55;
+}
+.star.dot {
+  border-radius: 50%;
+  background: #fff;
+}
+.star.spark {
+  background: #f6d98a;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+@media (max-width: 640px) {
+  .star.wide-only {
+    display: none;
+  }
+}
+
+/* On load the wire draws across, then the bulbs switch on one by one; after
+   that a wave of brightness chases along the string and each bulb sways. */
+.bulb {
+  transform-origin: 50% -4px;
+}
+html.motion .garland svg {
+  animation: wire-in 0.9s 0.1s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+@keyframes wire-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
   to {
-    opacity: 0.45;
-    box-shadow: 0 0 3px 0 color-mix(in srgb, var(--c) 30%, transparent);
+    clip-path: inset(0 0 0 0);
+  }
+}
+html.motion .bulb {
+  --on: calc(0.5s + var(--i) * 80ms);
+  animation:
+    bulb-on 0.35s var(--on) both,
+    chase 2.4s calc(var(--on) + 0.4s + var(--i) * 0.2s) ease-in-out infinite,
+    sway 3.2s calc(var(--i) * -0.45s) ease-in-out infinite alternate;
+}
+@keyframes bulb-on {
+  from {
+    opacity: 0;
+    box-shadow: none;
+  }
+}
+@keyframes chase {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  15% {
+    filter: brightness(1.35);
+    box-shadow: 0 0 16px 4px color-mix(in srgb, var(--c) 70%, transparent);
+  }
+  45% {
+    filter: brightness(0.75);
+    box-shadow: 0 0 4px 0 color-mix(in srgb, var(--c) 30%, transparent);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+html.motion .star {
+  animation: star-twinkle var(--t) var(--d) ease-in-out infinite;
+}
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+html.motion .festive-star {
+  display: inline-block;
+  animation: star-spin 4s ease-in-out infinite;
+}
+@keyframes star-spin {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  50% {
+    transform: rotate(90deg) scale(1.25);
   }
 }
 @media (max-width: 640px) {
