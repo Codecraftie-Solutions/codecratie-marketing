@@ -7,8 +7,12 @@ import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/layout/Reveal";
 import { PageTransitions } from "@/components/layout/PageTransitions";
+import { FestiveBar } from "@/components/layout/FestiveBar";
 
 const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-sans", display: "swap", axes: ["opsz", "wdth"] });
+
+// Re-render at least hourly, so dated content such as the festive greeting turns itself off.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <FestiveBar />
         <Header />
         <main id="main">{children}</main>
         <Footer />

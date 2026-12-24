@@ -1539,6 +1539,103 @@ html.vt-nav [data-reveal] * {
   }
 }
 
+/* ── Festive season (FestiveBar.tsx, Garland.tsx; dates in lib/data/festive.ts) ── */
+.festive-bar {
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-align: center;
+  padding: 9px 16px;
+}
+.festive-bar a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.festive-bar a:hover {
+  color: inherit;
+  opacity: 0.85;
+}
+.festive-star {
+  color: #f6c453;
+}
+.hero {
+  position: relative;
+}
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  pointer-events: none;
+}
+.garland svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.garland path {
+  fill: none;
+  stroke: var(--indigo-line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.bulb {
+  position: absolute;
+  top: 22px;
+  width: 10px;
+  height: 15px;
+  margin-left: -5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 6px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--indigo-line);
+}
+.bulb.gold {
+  --c: #f6c453;
+}
+.bulb.red {
+  --c: #ff6b6b;
+}
+.bulb.green {
+  --c: #4fd08f;
+}
+.bulb.blue {
+  --c: #9db0ff;
+}
+html.motion .bulb {
+  animation: twinkle 1.6s var(--d) ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.45;
+    box-shadow: 0 0 3px 0 color-mix(in srgb, var(--c) 30%, transparent);
+  }
+}
+@media (max-width: 640px) {
+  .bulb {
+    width: 7px;
+    height: 11px;
+    margin-left: -3.5px;
+  }
+  .bulb::before {
+    left: 1px;
+    width: 5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.motion *,
   html.reveal-ready * {

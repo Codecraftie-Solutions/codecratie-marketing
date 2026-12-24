@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { hero } from "@/lib/data/content";
+import { Garland } from "@/components/home/Garland";
 
 /**
  * The opening: what we do, in one sentence, next to work we actually shipped:
@@ -10,6 +11,7 @@ import { hero } from "@/lib/data/content";
 export function Hero() {
   return (
     <section className="hero">
+      <Garland />
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <h1 aria-label={hero.title}>
