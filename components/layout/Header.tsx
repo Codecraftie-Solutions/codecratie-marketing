@@ -7,6 +7,7 @@ import { navigation } from "@/lib/data/content";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { site } from "@/lib/constants/site";
+import { Roll } from "@/components/motion/Roll";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -44,7 +45,7 @@ export function Header() {
             {navigation.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} aria-current={path === n.href ? "page" : undefined}>
-                  {n.label}
+                  <Roll>{n.label}</Roll>
                 </Link>
               </li>
             ))}
@@ -53,7 +54,7 @@ export function Header() {
         <div className="bar-end">
           <ThemeToggle />
           <Link className="btn btn-primary bar-cta" href="/start">
-            Start a project
+            <Roll>Start a project</Roll>
           </Link>
           <button
             type="button"

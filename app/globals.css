@@ -2,48 +2,65 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /* ── Tokens ───────────────────────────────────────────────────────────────
-   Indigo, after adire dye. One accent (dye blue) for every link and action. */
+   "The workshop": a Lagos studio's drafting table. Lagos green for actions,
+   lime as a highlighter, drafting paper with a faint grid, forest ink; laterite
+   once, for the Academy. Fraunces for headings, Geist for reading, Geist Mono
+   for // code notes. The legacy names (--indigo, --dye-light) now carry the
+   forest-ink bands and the lime. */
 :root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --ink: #10132a;
-  --muted: #565b73;
-  --line: #dadde7;
-  --accent: #2f49c7;
-  --accent-hover: #233aa6;
+  --bg: #f1f3ee;
+  --surface: #fbfcfa;
+  --ink: #0c1a13;
+  --muted: #4f5d55;
+  --line: #d5dbd2;
+  --accent: #0b6b43;
+  --accent-hover: #08512f;
   --on-accent: #ffffff;
-  --indigo: #18214f;
-  --on-indigo: #eef0fa;
-  --on-indigo-muted: #b3b9dd;
-  --indigo-line: #2e3973;
-  --dye-light: #9db0ff;
-  --radius: 10px;
+  --lime: #cff27a;
+  --on-lime: #0c1a13;
+  --laterite: #9c4a2c;
+  --on-laterite: #fbefe8;
+  --grid: #e7ebe4;
+  --indigo: #0c1a13;
+  --on-indigo: #e8f0ea;
+  --on-indigo-muted: #a9bdb0;
+  --indigo-line: #24372c;
+  --dye-light: #cff27a;
+  --mortar: #c9d0c6;
+  --radius: 14px;
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0c1023;
-  --surface: #141a33;
-  --ink: #e9ecf7;
-  --muted: #a3a9c6;
-  --line: #262d4d;
-  --accent: #9db0ff;
-  --accent-hover: #b9c7ff;
-  --on-accent: #0c1023;
-  --indigo: #18214f;
+  --bg: #0a130e;
+  --surface: #101c15;
+  --ink: #e8f0ea;
+  --muted: #9db0a3;
+  --line: #22342a;
+  --accent: #cff27a;
+  --accent-hover: #e0f8a6;
+  --on-accent: #0c1a13;
+  --grid: #13211a;
+  --indigo: #050b08;
+  --indigo-line: #1d2e24;
+  --mortar: #1a2a21;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0c1023;
-    --surface: #141a33;
-    --ink: #e9ecf7;
-    --muted: #a3a9c6;
-    --line: #262d4d;
-    --accent: #9db0ff;
-    --accent-hover: #b9c7ff;
-    --on-accent: #0c1023;
+    --bg: #0a130e;
+    --surface: #101c15;
+    --ink: #e8f0ea;
+    --muted: #9db0a3;
+    --line: #22342a;
+    --accent: #cff27a;
+    --accent-hover: #e0f8a6;
+    --on-accent: #0c1a13;
+    --grid: #13211a;
+    --indigo: #050b08;
+    --indigo-line: #1d2e24;
+    --mortar: #1a2a21;
     color-scheme: dark;
   }
 }
@@ -64,7 +81,6 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 400 17px/1.6 var(--font-sans), system-ui, sans-serif;
-  font-variation-settings: "opsz" 14;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -106,7 +122,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 700;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -114,13 +131,13 @@ h1 {
   font-size: clamp(2.5rem, 5.4vw, 4.6rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
-  font-variation-settings: "opsz" 96, "wdth" 94;
+  font-variation-settings: "opsz" 120;
 }
 h2 {
   font-size: clamp(1.85rem, 3.4vw, 2.75rem);
   line-height: 1.08;
   letter-spacing: -0.028em;
-  font-variation-settings: "opsz" 72, "wdth" 92;
+  font-variation-settings: "opsz" 72;
 }
 h3 {
   font-size: 1.2rem;
@@ -156,7 +173,6 @@ h3 {
 .skip:focus {
   top: 12px;
 }
-
 /* ── Buttons and links ────────────────────────────────────────────────── */
 .btn {
   display: inline-flex;
@@ -193,8 +209,8 @@ h3 {
   color: var(--indigo);
 }
 .btn-on-dark:hover {
-  background: #fff;
-  color: var(--indigo);
+  background: var(--lime);
+  color: var(--on-lime);
 }
 .btn-ghost-dark {
   border-color: var(--indigo-line);
@@ -202,7 +218,7 @@ h3 {
 }
 .btn-ghost-dark:hover {
   border-color: var(--on-indigo);
-  color: #fff;
+  color: var(--on-indigo);
 }
 .btn[disabled] {
   opacity: 0.6;
@@ -236,7 +252,6 @@ h3 {
 .icon-btn:hover {
   border-color: var(--ink);
 }
-
 /* ── Brand ────────────────────────────────────────────────────────────── */
 .logo {
   display: inline-flex;
@@ -265,7 +280,6 @@ h3 {
   color: var(--muted);
   margin-top: 3px;
 }
-
 /* ── Header ───────────────────────────────────────────────────────────── */
 .site-header {
   position: sticky;
@@ -355,23 +369,22 @@ html.menu-open {
   overflow: hidden;
 }
 @media (max-width: 920px) {
-  .nav,
+.nav,
   .bar-cta {
     display: none;
   }
-  .bar-end {
+.bar-end {
     margin-left: auto;
   }
-  .menu-btn {
+.menu-btn {
     display: inline-block;
   }
 }
 @media (min-width: 921px) {
-  .mobile-menu {
+.mobile-menu {
     display: none;
   }
 }
-
 /* ── Clients ──────────────────────────────────────────────────────────── */
 .clients {
   border-bottom: 1px solid var(--line);
@@ -404,106 +417,8 @@ html.menu-open {
 .clients a:hover {
   color: var(--accent);
 }
-
 /* ── Hero ─────────────────────────────────────────────────────────────── */
-.hero {
-  background: var(--indigo);
-  color: var(--on-indigo);
-  overflow: hidden;
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(32px, 6vw, 88px);
-  align-items: center;
-  padding-top: clamp(56px, 9vw, 112px);
-  padding-bottom: clamp(56px, 9vw, 112px);
-}
-.hero h1 {
-  color: #fff;
-  max-width: 13ch;
-}
-.hero-sub {
-  color: var(--on-indigo-muted);
-  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
-  line-height: 1.6;
-  max-width: 52ch;
-  margin-top: 26px;
-}
-.hero-shot {
-  width: 100%;
-}
 /* A client platform in a browser window, with our own product on a phone in front of it. */
-.hero-stage {
-  position: relative;
-  padding-right: 16%;
-  padding-bottom: 12%;
-}
-.browser {
-  border-radius: 12px;
-  overflow: hidden;
-  background: #0b0f24;
-  box-shadow:
-    0 0 0 1px var(--indigo-line),
-    0 30px 60px -20px rgba(4, 8, 30, 0.6);
-}
-.browser-bar {
-  display: flex;
-  gap: 6px;
-  padding: 9px 12px;
-}
-.browser-bar span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-}
-.browser-view {
-  position: relative;
-  aspect-ratio: 16 / 10;
-}
-.browser-view img {
-  object-fit: cover;
-  object-position: top;
-}
-.phone {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 32%;
-  aspect-ratio: 9 / 16;
-  border-radius: 24px;
-  padding: 6px;
-  background: #0b0f24;
-  box-shadow:
-    0 0 0 1px var(--indigo-line),
-    0 30px 60px -16px rgba(4, 8, 30, 0.75);
-}
-.phone video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 18px;
-  background: #000;
-}
-.hero-shot figcaption {
-  margin-top: 18px;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--on-indigo-muted);
-}
-.hero-shot figcaption a {
-  color: #fff;
-}
-@media (max-width: 820px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero-shot {
-    max-width: 560px;
-  }
-}
-
 /* ── Sections ─────────────────────────────────────────────────────────── */
 .section {
   padding: clamp(72px, 10vw, 128px) 0;
@@ -536,10 +451,10 @@ html.menu-open {
   top: 112px;
 }
 @media (max-width: 880px) {
-  .split {
+.split {
     grid-template-columns: 1fr;
   }
-  .split-head {
+.split-head {
     position: static;
   }
 }
@@ -548,7 +463,6 @@ html.menu-open {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-
 /* ── Case studies ─────────────────────────────────────────────────────── */
 .cases {
   display: grid;
@@ -575,7 +489,7 @@ html.menu-open {
 .case h3 {
   font-size: clamp(1.7rem, 2.8vw, 2.3rem);
   letter-spacing: -0.028em;
-  font-variation-settings: "opsz" 72, "wdth" 92;
+  font-variation-settings: "opsz" 72;
 }
 .case-summary {
   margin-top: 14px;
@@ -611,7 +525,7 @@ html.menu-open {
   grid-template-columns: 180px minmax(0, 1fr);
 }
 @media (max-width: 560px) {
-  .facts > div,
+.facts > div,
   .facts-wide > div {
     grid-template-columns: 1fr;
     gap: 4px;
@@ -678,14 +592,13 @@ html.menu-open {
   font-variation-settings: "opsz" 60, "wdth" 100;
 }
 @media (max-width: 820px) {
-  .case {
+.case {
     grid-template-columns: 1fr;
   }
-  .case:nth-child(even) .case-visual {
+.case:nth-child(even) .case-visual {
     order: 0;
   }
 }
-
 /* ── Services ─────────────────────────────────────────────────────────── */
 .services-mark {
   margin-top: clamp(40px, 6vw, 72px);
@@ -697,7 +610,7 @@ html.menu-open {
   height: auto;
 }
 @media (max-width: 880px) {
-  .services-mark {
+.services-mark {
     display: none;
   }
 }
@@ -741,73 +654,11 @@ html.menu-open {
   line-height: 1.6;
 }
 @media (max-width: 640px) {
-  .service-list {
+.service-list {
     grid-template-columns: 1fr;
   }
 }
-
 /* ── Process ──────────────────────────────────────────────────────────── */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  margin-top: clamp(36px, 5vw, 56px);
-  counter-reset: none;
-}
-.steps li {
-  padding: 0 28px 0 0;
-  position: relative;
-}
-.steps li + li {
-  padding-left: 28px;
-  border-left: 1px solid var(--line);
-}
-.step-n {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  background: var(--indigo);
-  color: var(--on-indigo);
-  font-weight: 700;
-  margin-bottom: 18px;
-}
-:root[data-theme="dark"] .step-n {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.steps p {
-  color: var(--muted);
-  margin-top: 8px;
-  line-height: 1.6;
-}
-.steps .step-get {
-  color: var(--ink);
-  font-weight: 600;
-  margin-top: 14px;
-}
-@media (max-width: 900px) {
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 40px;
-  }
-  .steps li:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-@media (max-width: 560px) {
-  .steps {
-    grid-template-columns: 1fr;
-  }
-  .steps li,
-  .steps li + li {
-    padding: 0 0 0 0;
-    border-left: 0;
-  }
-}
-
 /* ── Products ─────────────────────────────────────────────────────────── */
 .product-list {
   display: grid;
@@ -847,11 +698,10 @@ html.menu-open {
   column-gap: 48px;
 }
 @media (max-width: 760px) {
-  .product-list-full {
+.product-list-full {
     grid-template-columns: 1fr;
   }
 }
-
 /* Homepage: CatalogFlow gets the space, the rest are a short list. */
 .products-head {
   max-width: 62ch;
@@ -929,14 +779,13 @@ html.menu-open {
   margin-top: 8px;
 }
 @media (max-width: 820px) {
-  .product-features {
+.product-features {
     grid-template-columns: 1fr;
   }
-  .other-projects ul {
+.other-projects ul {
     grid-template-columns: 1fr;
   }
 }
-
 /* ── Founder ──────────────────────────────────────────────────────────── */
 .founder {
   display: grid;
@@ -964,11 +813,10 @@ html.menu-open {
   font-weight: 600;
 }
 @media (max-width: 600px) {
-  .founder {
+.founder {
     grid-template-columns: 1fr;
   }
 }
-
 /* ── Academy ──────────────────────────────────────────────────────────── */
 .academy {
   display: flex;
@@ -980,7 +828,6 @@ html.menu-open {
 .academy h2 {
   font-size: clamp(1.6rem, 2.6vw, 2.1rem);
 }
-
 /* ── Call to action ───────────────────────────────────────────────────── */
 .cta {
   background: var(--indigo);
@@ -1006,7 +853,6 @@ html.menu-open {
 .cta .actions {
   margin-top: 0;
 }
-
 /* ── Inner pages ──────────────────────────────────────────────────────── */
 .page-head {
   padding: clamp(56px, 8vw, 104px) 0 clamp(16px, 3vw, 24px);
@@ -1014,7 +860,6 @@ html.menu-open {
 .page-head h1 {
   max-width: 18ch;
 }
-
 /* ── Form ─────────────────────────────────────────────────────────────── */
 .form-wrap {
   max-width: 820px;
@@ -1096,11 +941,10 @@ html.menu-open {
   margin-top: 40px;
 }
 @media (max-width: 640px) {
-  .form {
+.form {
     grid-template-columns: 1fr;
   }
 }
-
 /* ── Legal text ───────────────────────────────────────────────────────── */
 .legal {
   max-width: 72ch;
@@ -1132,7 +976,6 @@ html.menu-open {
 .legal {
   padding-bottom: clamp(56px, 8vw, 104px);
 }
-
 /* ── Footer ───────────────────────────────────────────────────────────── */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -1209,16 +1052,15 @@ html.menu-open {
   text-decoration: underline;
 }
 @media (max-width: 760px) {
-  .footer-grid {
+.footer-grid {
     grid-template-columns: 1fr;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html {
+html {
     scroll-behavior: auto;
   }
-  * {
+* {
     transition: none !important;
   }
 }
@@ -1260,13 +1102,12 @@ html.menu-open {
   line-height: 1.6;
 }
 @media (max-width: 900px) {
-  .case-cards,
+.case-cards,
   .case-cards:has(> li:nth-child(4):last-child) {
     grid-template-columns: 1fr;
     gap: 44px;
   }
 }
-
 /* ── Motion ───────────────────────────────────────────────────────────────
    Everything here depends on html.motion, which is only set when the visitor
    has not asked for reduced motion. Load animations end visible on their own;
@@ -1299,7 +1140,6 @@ html.menu-open {
 .case-card:hover .shot img {
   transform: scale(1.035);
 }
-
 html.motion .site-header .mark-dash {
   animation: joint 0.9s 0.25s cubic-bezier(0.3, 1.5, 0.45, 1) both;
 }
@@ -1309,45 +1149,11 @@ html.motion .site-header .mark-dash {
     opacity: 0;
   }
 }
-
 /* Hero: the headline rises word by word out of a mask, then the rest settles. */
-.hero h1 .w {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-.hero h1 .w > span {
-  display: inline-block;
-}
-html.motion .hero h1 .w > span {
-  animation: rise 0.95s cubic-bezier(0.2, 0.85, 0.1, 1) both;
-  animation-delay: calc(var(--i) * 60ms + 120ms);
-}
 @keyframes rise {
   from {
     transform: translateY(108%);
   }
-}
-html.motion .hero-sub,
-html.motion .hero .actions {
-  animation: fade-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-html.motion .hero-sub {
-  animation-delay: 0.6s;
-}
-html.motion .hero .actions {
-  animation-delay: 0.72s;
-}
-html.motion .hero-shot .browser {
-  animation: fade-up 0.9s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-html.motion .hero-shot .phone {
-  animation: phone-in 1.2s 0.55s cubic-bezier(0.16, 0.9, 0.2, 1) both;
-}
-html.motion .hero-shot figcaption {
-  animation: fade-up 0.8s 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes fade-up {
   from {
@@ -1355,13 +1161,6 @@ html.motion .hero-shot figcaption {
     transform: translateY(16px);
   }
 }
-@keyframes phone-in {
-  from {
-    opacity: 0;
-    transform: translateY(56px) rotate(-5deg) scale(0.96);
-  }
-}
-
 /* Scroll reveals: pictures wipe up into place. */
 html.reveal-ready [data-reveal="wipe"] {
   transition: clip-path 1.1s cubic-bezier(0.2, 0.8, 0.1, 1), transform 1.1s cubic-bezier(0.2, 0.8, 0.1, 1);
@@ -1399,90 +1198,9 @@ html.reveal-ready .case-visual .reel:nth-child(3) {
 .case-cards li:nth-child(4) [data-reveal] {
   transition-delay: 0.36s;
 }
-
 /* Process: a line runs through the four steps and each number lights up as it passes. */
-.steps {
-  position: relative;
-}
-@media (min-width: 901px) {
-  html.reveal-ready .steps::before {
-    content: "";
-    position: absolute;
-    top: 17px;
-    left: 18px;
-    right: calc(25% - 46px);
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 1.4s cubic-bezier(0.6, 0, 0.2, 1);
-    z-index: 0;
-  }
-  html.reveal-ready .steps.in::before {
-    transform: scaleX(1);
-  }
-  html.reveal-ready .steps .step-n {
-    position: relative;
-    z-index: 1;
-    transition: background-color 0.4s, color 0.4s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
-  }
-  html.reveal-ready .steps:not(.in) .step-n {
-    background: var(--line);
-    color: var(--muted);
-    transform: scale(0.85);
-  }
-  html.reveal-ready .steps li:nth-child(2) .step-n {
-    transition-delay: 0.45s;
-  }
-  html.reveal-ready .steps li:nth-child(3) .step-n {
-    transition-delay: 0.9s;
-  }
-  html.reveal-ready .steps li:nth-child(4) .step-n {
-    transition-delay: 1.35s;
-  }
-}
-
 /* Phones: the steps stack, so the line runs down the left from one number to
    the next, each segment drawing as its step scrolls into view. */
-@media (max-width: 560px) {
-  .steps li,
-  .steps li + li,
-  .steps li:nth-child(3) {
-    padding-left: 56px;
-  }
-  .steps .step-n {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 1;
-  }
-  .steps h3 {
-    padding-top: 6px;
-  }
-  html.reveal-ready .steps li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 17px;
-    top: 36px;
-    width: 2px;
-    height: calc(100% + 4px);
-    background: var(--accent);
-    transform-origin: top;
-    transition: transform 0.9s 0.3s cubic-bezier(0.6, 0, 0.2, 1);
-  }
-  html.reveal-ready .steps li:not(.in)::after {
-    transform: scaleY(0);
-  }
-  html.reveal-ready .steps .step-n {
-    transition: background-color 0.4s, color 0.4s, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
-  }
-  html.reveal-ready .steps li:not(.in) .step-n {
-    background: var(--line);
-    color: var(--muted);
-    transform: scale(0.85);
-  }
-}
-
 /* Services: the hyphen slides into the big C, like the header logo on load. */
 html.reveal-ready [data-reveal="mark"] .mark-dash {
   transition: transform 0.9s 0.2s cubic-bezier(0.3, 1.5, 0.45, 1), opacity 0.5s 0.2s;
@@ -1499,14 +1217,12 @@ html.reveal-ready [data-reveal="mark"] path {
 html.reveal-ready [data-reveal="mark"]:not(.in) path {
   stroke-dashoffset: 100;
 }
-
 html.reveal-ready [data-reveal="pop"] {
   transition: transform 0.8s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 html.reveal-ready [data-reveal="pop"]:not(.in) {
   transform: scale(0.6);
 }
-
 /* Page transitions (View Transitions API, started by PageTransitions.tsx).
    The header stays put, the old page fades out, the new one rises in, and a
    case study's picture glides from its homepage card to its place on /work. */
@@ -1538,7 +1254,6 @@ html.vt-nav [data-reveal] * {
     transform: translateY(14px);
   }
 }
-
 /* ── Festive season (FestiveBar.tsx, Garland.tsx; dates in lib/data/festive.ts) ── */
 .festive-bar {
   background: var(--ink);
@@ -1561,156 +1276,6 @@ html.vt-nav [data-reveal] * {
 .festive-star {
   color: #f6c453;
 }
-.hero {
-  position: relative;
-}
-.garland {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 48px;
-  pointer-events: none;
-}
-.garland svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.garland path {
-  fill: none;
-  stroke: var(--indigo-line);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-.bulb {
-  position: absolute;
-  top: 22px;
-  width: 10px;
-  height: 15px;
-  margin-left: -5px;
-  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-  background: var(--c);
-  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--c) 55%, transparent);
-}
-.bulb::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 2px;
-  width: 6px;
-  height: 5px;
-  border-radius: 1px;
-  background: var(--indigo-line);
-}
-.bulb.gold {
-  --c: #f6c453;
-}
-.bulb.red {
-  --c: #ff6b6b;
-}
-.bulb.green {
-  --c: #4fd08f;
-}
-.bulb.blue {
-  --c: #9db0ff;
-}
-/* The sky layer sits behind the hero content. */
-.festive-sky {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.hero > .wrap {
-  position: relative;
-  z-index: 1;
-}
-.star {
-  position: absolute;
-  width: var(--s);
-  height: var(--s);
-  opacity: 0.55;
-}
-.star.dot {
-  border-radius: 50%;
-  background: #fff;
-}
-.star.spark {
-  background: #f6d98a;
-  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
-}
-@media (max-width: 640px) {
-  .star.wide-only {
-    display: none;
-  }
-}
-
-/* On load the wire draws across, then the bulbs switch on one by one; after
-   that a wave of brightness chases along the string and each bulb sways. */
-.bulb {
-  transform-origin: 50% -4px;
-}
-html.motion .garland svg {
-  animation: wire-in 0.9s 0.1s cubic-bezier(0.6, 0, 0.2, 1) both;
-}
-@keyframes wire-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-html.motion .bulb {
-  --on: calc(0.5s + var(--i) * 80ms);
-  animation:
-    bulb-on 0.35s var(--on) both,
-    chase 2.4s calc(var(--on) + 0.4s + var(--i) * 0.2s) ease-in-out infinite,
-    sway 3.2s calc(var(--i) * -0.45s) ease-in-out infinite alternate;
-}
-@keyframes bulb-on {
-  from {
-    opacity: 0;
-    box-shadow: none;
-  }
-}
-@keyframes chase {
-  0%,
-  100% {
-    filter: brightness(1);
-  }
-  15% {
-    filter: brightness(1.35);
-    box-shadow: 0 0 16px 4px color-mix(in srgb, var(--c) 70%, transparent);
-  }
-  45% {
-    filter: brightness(0.75);
-    box-shadow: 0 0 4px 0 color-mix(in srgb, var(--c) 30%, transparent);
-  }
-}
-@keyframes sway {
-  from {
-    transform: rotate(-7deg);
-  }
-  to {
-    transform: rotate(7deg);
-  }
-}
-html.motion .star {
-  animation: star-twinkle var(--t) var(--d) ease-in-out infinite;
-}
-@keyframes star-twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.7);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1);
-  }
-}
 html.motion .festive-star {
   display: inline-block;
   animation: star-spin 4s ease-in-out infinite;
@@ -1724,25 +1289,12 @@ html.motion .festive-star {
     transform: rotate(90deg) scale(1.25);
   }
 }
-@media (max-width: 640px) {
-  .bulb {
-    width: 7px;
-    height: 11px;
-    margin-left: -3.5px;
-  }
-  .bulb::before {
-    left: 1px;
-    width: 5px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html.motion *,
+html.motion *,
   html.reveal-ready * {
     animation: none !important;
   }
 }
-
 .founder-photo {
   position: relative;
   width: clamp(120px, 15vw, 180px);
@@ -1758,7 +1310,6 @@ html.motion .festive-star {
 .founder .text-link {
   margin-top: 10px;
 }
-
 .product-links {
   display: flex;
   flex-wrap: wrap;
@@ -1776,4 +1327,486 @@ html.motion .festive-star {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+
+/* ── The workshop: hero, statement, film strip, masonry, rolling labels ── */
+.mono-note,
+.ws-note,
+.st-note,
+.film-note {
+  font: 400 0.85rem/1.4 var(--font-mono), ui-monospace, monospace;
+  color: var(--accent);
+}
+
+/* Rolling labels: the label rolls up to a fresh copy of itself. */
+.roll {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+.roll-in {
+  display: block;
+}
+.roll::after {
+  content: attr(data-roll);
+  display: block;
+}
+.roll-in,
+.roll::after {
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.2, 1);
+}
+html.motion a:hover > .roll .roll-in,
+html.motion a:hover > .roll::after,
+html.motion a:focus-visible > .roll .roll-in,
+html.motion a:focus-visible > .roll::after {
+  transform: translateY(-100%);
+}
+
+/* The drafting sheet. */
+.ws-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.ws-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding-top: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(48px, 7vw, 88px);
+}
+.ws-note {
+  margin-bottom: 18px;
+}
+.ws-hero h1 {
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+.ws-mark {
+  font-style: italic;
+  color: var(--on-lime);
+  background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 88% / 100% 0.36em;
+  padding: 0 0.04em;
+}
+.ws-sub {
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  max-width: 52ch;
+  margin-top: 22px;
+}
+.ws-figure {
+  --p: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ws-figs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(70px, 0.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.ws-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ws-fig figcaption {
+  font: 400 0.72rem/1.3 var(--font-mono), monospace;
+  color: var(--muted);
+  text-align: center;
+}
+.ws-build figcaption {
+  color: var(--accent);
+}
+.ws-wire {
+  width: min(100%, 170px);
+  height: auto;
+  overflow: visible;
+}
+.ws-wire rect {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+.ws-phone {
+  position: relative;
+  width: min(100%, 180px);
+  aspect-ratio: 9 / 16;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--indigo);
+  border: 6px solid var(--indigo);
+  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--ink) 60%, transparent);
+}
+.ws-phone video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ws-dim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font: 400 0.72rem/1.3 var(--font-mono), monospace;
+  color: var(--accent);
+  text-align: center;
+}
+.ws-dim-line {
+  position: relative;
+  width: 100%;
+  height: 10px;
+}
+.ws-dim-line::before,
+.ws-dim-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 10px;
+  background: currentColor;
+}
+.ws-dim-line::before {
+  left: 0;
+}
+.ws-dim-line::after {
+  right: 0;
+}
+.ws-dim-line i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4.5px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+}
+.ws-dim-note {
+  color: var(--muted);
+}
+.ws-block {
+  align-self: flex-end;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  margin: 0;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  font: 400 0.68rem/1.35 var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ws-block div {
+  padding: 6px 10px;
+}
+.ws-block div + div {
+  border-left: 1px solid var(--ink);
+}
+.ws-block dt {
+  color: var(--muted);
+}
+.ws-block dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+.ws-block .ws-shipped {
+  color: var(--accent);
+}
+/* Dimension lines that follow the pointer across the grid. */
+.ws-aim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.ws-hero.aim .ws-aim {
+  opacity: 1;
+}
+.ws-aim-x,
+.ws-aim-y {
+  position: absolute;
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.ws-aim-x {
+  left: 0;
+  right: 0;
+  height: 1px;
+  top: var(--my, -10px);
+}
+.ws-aim-y {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  left: var(--mx, -10px);
+}
+.ws-xy {
+  position: absolute;
+  left: calc(var(--mx, -200px) + 10px);
+  top: calc(var(--my, -200px) + 8px);
+  font: 400 0.68rem/1 var(--font-mono), monospace;
+  color: var(--accent);
+  background: var(--surface);
+  padding: 3px 5px;
+}
+@media (max-width: 900px) {
+  .ws-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-block {
+    align-self: center;
+  }
+}
+
+/* The statement that lights up as you scroll. */
+.statement {
+  padding: clamp(72px, 12vw, 160px) 0;
+}
+.st-text {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.9rem, 4.4vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  color: var(--ink);
+  margin-top: 18px;
+}
+.st-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+html.motion .st-l {
+  opacity: 0.14;
+  transition: opacity 0.18s linear;
+}
+html.motion .st-l.on {
+  opacity: 1;
+}
+
+/* How a project runs: a film strip that slides past while the section holds. */
+.film {
+  background: var(--indigo);
+  color: var(--on-indigo);
+  padding: clamp(64px, 9vw, 112px) 0;
+}
+.film h2,
+.film h3 {
+  color: var(--on-indigo);
+}
+.film-note {
+  color: var(--lime);
+  margin-bottom: 14px;
+}
+.film-ruler {
+  position: relative;
+  height: 14px;
+  margin: 36px 0 22px;
+  background: repeating-linear-gradient(90deg, var(--indigo-line) 0 1px, transparent 1px 12px);
+}
+.film-fill {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, var(--lime) 0 1px, transparent 1px 12px);
+  clip-path: inset(0 calc((1 - var(--fp, 1)) * 100%) 0 0);
+}
+.film-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.film-strip li {
+  border-top: 1px solid var(--indigo-line);
+  padding-top: 16px;
+}
+.film-no {
+  display: block;
+  font: 400 0.85rem/1 var(--font-mono), monospace;
+  color: var(--lime);
+  margin-bottom: 10px;
+}
+.film-strip p {
+  color: var(--on-indigo-muted);
+  margin-top: 8px;
+  font-size: 0.98rem;
+}
+.film-strip .film-get {
+  color: var(--on-indigo);
+  font-weight: 500;
+}
+@media (min-width: 901px) {
+  html.motion .film {
+    height: 260vh;
+    padding: 0;
+  }
+  html.motion .film-stick {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+  html.motion .film-strip {
+    display: flex;
+    gap: 22px;
+    overflow: visible;
+    transform: translateX(var(--shift, 0px));
+    will-change: transform;
+  }
+  html.motion .film-strip li {
+    flex: 0 0 min(34vw, 420px);
+    opacity: 0.35;
+    transition: opacity 0.4s, border-color 0.4s;
+  }
+  html.motion .film-strip li.on {
+    opacity: 1;
+    border-top-color: var(--lime);
+  }
+}
+
+/* Work as masonry: bricks with a mortar gap, laid one by one as they appear. */
+.case-cards.masonry {
+  background: var(--mortar);
+  padding: 6px;
+  gap: 6px;
+  border-radius: calc(var(--radius) + 6px);
+}
+.case-cards.masonry > li {
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 14px;
+}
+.case-cards.masonry > li:first-child {
+  border-top-left-radius: var(--radius);
+}
+.case-cards.masonry > li:last-child {
+  border-bottom-right-radius: var(--radius);
+}
+html.reveal-ready [data-reveal="brick"] {
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.15), opacity 0.4s;
+}
+html.reveal-ready [data-reveal="brick"]:not(.in) {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+}
+html.reveal-ready .case-cards [data-reveal="brick"]:nth-child(2) {
+  transition-delay: 0.08s;
+}
+html.reveal-ready .case-cards [data-reveal="brick"]:nth-child(3) {
+  transition-delay: 0.16s;
+}
+html.reveal-ready .case-cards [data-reveal="brick"]:nth-child(4) {
+  transition-delay: 0.24s;
+}
+html.reveal-ready .case-cards [data-reveal="brick"]:nth-child(5) {
+  transition-delay: 0.32s;
+}
+
+/* Hero motion: the note types itself, the plan draws, the build is revealed,
+   the marker swipes under "runs on.". Scrolling then pulls the figures apart. */
+html.motion .ws-note span {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-right: 1px solid var(--accent);
+  animation: ws-type 1.1s steps(29, end) 0.2s both, ws-caret 0.8s step-end 6 1.3s;
+}
+@keyframes ws-type {
+  from {
+    width: 0;
+  }
+  to {
+    width: 29.2ch;
+  }
+}
+@keyframes ws-caret {
+  50% {
+    border-right-color: transparent;
+  }
+}
+html.motion .ws-mark {
+  animation: ws-mark 0.8s cubic-bezier(0.6, 0, 0.2, 1) 0.9s both;
+}
+@keyframes ws-mark {
+  from {
+    background-size: 0 0.36em;
+  }
+}
+html.motion .ws-wire rect {
+  stroke-dasharray: 100;
+  animation: ws-draw 1.3s cubic-bezier(0.6, 0, 0.3, 1) 0.4s both, ws-dash 0.01s linear 1.75s forwards;
+}
+html.motion .ws-wire rect:nth-child(2) {
+  animation-delay: 0.55s, 1.8s;
+}
+html.motion .ws-wire rect:nth-child(3),
+html.motion .ws-wire rect:nth-child(4) {
+  animation-delay: 0.7s, 1.85s;
+}
+html.motion .ws-wire rect:nth-child(5),
+html.motion .ws-wire rect:nth-child(6) {
+  animation-delay: 0.85s, 1.9s;
+}
+@keyframes ws-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ws-dash {
+  to {
+    stroke-dasharray: 3 3;
+  }
+}
+html.motion .ws-dim-line i {
+  animation: ws-extend 0.9s cubic-bezier(0.6, 0, 0.2, 1) 1.5s both;
+}
+@keyframes ws-extend {
+  from {
+    transform: scaleX(0);
+  }
+}
+html.motion .ws-phone {
+  animation: ws-build 1s cubic-bezier(0.6, 0, 0.2, 1) 2s both;
+}
+@keyframes ws-build {
+  from {
+    clip-path: inset(0 100% 0 0 round 24px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 24px);
+  }
+}
+html.motion .ws-plan {
+  transform: translateY(calc(var(--p) * -28px));
+}
+html.motion .ws-build {
+  transform: translateY(calc(var(--p) * 28px));
 }

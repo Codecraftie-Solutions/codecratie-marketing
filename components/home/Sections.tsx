@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/constants/site";
-import { academy, cta, founder, process, serviceGroups } from "@/lib/data/content";
+import { academy, cta, founder, serviceGroups } from "@/lib/data/content";
 import { caseStudies } from "@/lib/data/work";
 import { products } from "@/lib/data/products";
 import { CaseStudy } from "@/components/work/CaseStudy";
 import { Mark } from "@/components/brand/Logo";
 import { ReelVideo } from "@/components/home/ReelVideo";
+import { Roll } from "@/components/motion/Roll";
 
 /** Client names straight from the case studies, so the list only ever shows real work. */
 export function Clients() {
@@ -42,9 +43,9 @@ export function SelectedWork() {
         <div className="cases">
           {lead && <CaseStudy study={lead} />}
         </div>
-        <ul className="case-cards">
+        <ul className="case-cards masonry">
           {rest.map((s) => (
-            <li key={s.slug}>
+            <li key={s.slug} data-reveal="brick">
               <Link href={`/work#${s.slug}`} className="case-card">
                 <div className="shot" data-reveal="wipe" data-vt style={{ viewTransitionName: `case-${s.slug}` }}>
                   {s.media.kind === "image" && (
@@ -97,28 +98,6 @@ export function Services() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Process() {
-  return (
-    <section className="section band" aria-labelledby="process-h">
-      <div className="wrap">
-        <h2 id="process-h">How a project runs</h2>
-        <ol className="steps" data-reveal="steps">
-          {process.map((p, i) => (
-            <li key={p.title} data-reveal="step">
-              <span className="step-n" aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-              <p className="step-get">{p.get}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
@@ -264,7 +243,7 @@ export function Cta() {
         </div>
         <div className="actions">
           <Link className="btn btn-on-dark" href="/start">
-            Start a project
+            <Roll>Start a project</Roll>
           </Link>
           <a className="btn btn-ghost-dark" href={site.whatsapp.url} rel="noopener">
             Chat on WhatsApp
