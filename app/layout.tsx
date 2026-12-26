@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/constants/site";
 import { Header } from "@/components/layout/Header";
@@ -8,8 +8,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/layout/Reveal";
 import { PageTransitions } from "@/components/layout/PageTransitions";
 import { FestiveBar } from "@/components/layout/FestiveBar";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
-const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-sans", display: "swap", axes: ["opsz", "wdth"] });
+// "The workshop": Fraunces (a soft, crafted serif) for headings, Geist for reading, Geist Mono for // code notes.
+const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["opsz"], style: ["normal", "italic"] });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 // Re-render at least hourly, so dated content such as the festive greeting turns itself off.
 export const revalidate = 3600;
@@ -29,8 +33,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F6F8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0C1023" },
+    { media: "(prefers-color-scheme: light)", color: "#F1F3EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A130E" },
   ],
 };
 
@@ -40,7 +44,7 @@ if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches)do
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
@@ -55,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd />
         <Reveal />
         <PageTransitions />
+        <SmoothScroll />
       </body>
     </html>
   );

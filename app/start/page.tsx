@@ -13,6 +13,7 @@ export default function Page() {
   return (
     <>
       <PageHead
+        note={["Start a project", "Plain language is fine", "We reply to every message"]}
         title="Tell us what you want to build."
         lede="Plain language is fine. We read every message and reply with how we would approach it."
       />

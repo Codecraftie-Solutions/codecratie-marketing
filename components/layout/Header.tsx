@@ -7,16 +7,34 @@ import { navigation } from "@/lib/data/content";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { site } from "@/lib/constants/site";
+import { Roll } from "@/components/motion/Roll";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // The colour band just under the header, so the header can take its colours.
+  const [band, setBand] = useState<"" | "dark" | "sage">("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 8);
+      const under = document.elementFromPoint(window.innerWidth / 2, 78);
+      const tone = under?.closest(".tone-dark, .tone-sage");
+      setBand(tone ? (tone.classList.contains("tone-dark") ? "dark" : "sage") : "");
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
   const path = usePathname();
 
@@ -34,7 +52,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={scrolled ? "site-header scrolled" : "site-header"}>
+    <header className={["site-header", scrolled && "scrolled", band && !open && `head-${band}`].filter(Boolean).join(" ")}>
       <div className="wrap bar">
         <Link href="/" aria-label="Code-Craftie Solutions, home">
           <Logo />
@@ -44,7 +62,7 @@ export function Header() {
             {navigation.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} aria-current={path === n.href ? "page" : undefined}>
-                  {n.label}
+                  <Roll>{n.label}</Roll>
                 </Link>
               </li>
             ))}
@@ -53,7 +71,7 @@ export function Header() {
         <div className="bar-end">
           <ThemeToggle />
           <Link className="btn btn-primary bar-cta" href="/start">
-            Start a project
+            <Roll>Start a project</Roll>
           </Link>
           <button
             type="button"

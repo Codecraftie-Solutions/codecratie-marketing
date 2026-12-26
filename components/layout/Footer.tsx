@@ -3,6 +3,7 @@ import { site } from "@/lib/constants/site";
 import { navigation } from "@/lib/data/content";
 import { Logo } from "@/components/brand/Logo";
 import { SocialLinks } from "@/components/layout/SocialLinks";
+import { FooterWord } from "@/components/layout/FooterWord";
 
 export function Footer() {
   const a = site.address;
@@ -42,6 +43,7 @@ export function Footer() {
         </span>
         <Link href="/privacy">Privacy Policy</Link>
       </div>
+      <FooterWord>Code-Craftie</FooterWord>
     </footer>
   );
 }
