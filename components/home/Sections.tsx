@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/constants/site";
-import { academy, cta, founder, process, serviceGroups } from "@/lib/data/content";
+import { academy, cta, process, serviceGroups, studio } from "@/lib/data/content";
 import { caseStudies } from "@/lib/data/work";
 import { products } from "@/lib/data/products";
 import { CaseStudy } from "@/components/work/CaseStudy";
@@ -214,25 +214,10 @@ export function ProductsStrip() {
 
 export function Founder() {
   return (
-    <section className="section" aria-labelledby="founder-h">
-      <div className="wrap founder">
-        <div className="founder-photo" data-reveal="pop">
-          <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="(max-width: 600px) 120px, 180px" />
-        </div>
-        <div>
-          <h2 id="founder-h">Who you work with</h2>
-          {founder.text.map((t) => (
-            <p key={t.slice(0, 20)} className="lede">
-              {t}
-            </p>
-          ))}
-          <p className="founder-sign">
-            {founder.name}, {founder.role}
-          </p>
-          <a className="text-link" href={founder.linkedin} rel="noopener">
-            Ignatius on LinkedIn
-          </a>
-        </div>
+    <section className="section" aria-labelledby="studio-h">
+      <div className="wrap">
+        <h2 id="studio-h">Who you work with</h2>
+        <p className="lede">{studio.text}</p>
       </div>
     </section>
   );

@@ -130,15 +130,9 @@ export const process = [
   },
 ];
 
-export const founder = {
-  name: "Ignatius Sani",
-  role: "Founder and lead engineer",
-  photo: "/about/ignatius-sani.jpg",
-  linkedin: "https://www.linkedin.com/in/ignatiussani/",
-  text: [
-    "Code-Craftie Solutions is led by Ignatius Sani, a senior full-stack engineer with seven years of experience building production systems in TypeScript, Node.js, React and PostgreSQL.",
-    "You work with the person writing your software, not an account manager. When a project needs more hands, we bring in engineers we have trained and worked with, and we stay responsible for the result.",
-  ],
+/** How a client works with the studio. It speaks as "we": no individual is named on the site. */
+export const studio = {
+  text: "You work with the engineers writing your software, not an account manager. We build in TypeScript, Node.js, React and PostgreSQL, show you each working piece as it lands, and when a project needs more hands we bring in engineers we have trained and worked with. Either way, we stay responsible for the result.",
 };
 
 export const academy = {
