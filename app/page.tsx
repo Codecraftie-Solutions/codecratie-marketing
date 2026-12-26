@@ -1,9 +1,8 @@
 import { site } from "@/lib/constants/site";
 import { pageMetadata } from "@/lib/utils/metadata";
-import { Workshop } from "@/components/home/Workshop";
+import { Stage } from "@/components/home/Stage";
 import { Academy, Clients, Cta, Founder, ProductsStrip, SelectedWork, Services } from "@/components/home/Sections";
 import { Statement } from "@/components/motion/Statement";
-import { FilmSteps } from "@/components/motion/FilmSteps";
 
 export const metadata = pageMetadata({
   title: `Software Design, Development and Consulting in Lagos | ${site.name}`,
@@ -15,7 +14,7 @@ export const metadata = pageMetadata({
 export default function Home() {
   return (
     <>
-      <Workshop />
+      <Stage />
       <Clients />
       <Statement
         note="// what we do"
@@ -23,7 +22,6 @@ export default function Home() {
       />
       <SelectedWork />
       <Services />
-      <FilmSteps />
       <ProductsStrip />
       <Founder />
       <Academy />
