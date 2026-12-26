@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Fragment, useRef } from "react";
 import { caseStudies, type CaseStudy } from "@/lib/data/work";
 import { founder, serviceGroups } from "@/lib/data/content";
+import { products } from "@/lib/data/products";
 import { Mark } from "@/components/brand/Logo";
 import { ReelVideo } from "@/components/home/ReelVideo";
 import { Roll } from "@/components/motion/Roll";
@@ -128,14 +129,15 @@ export function MoreWork() {
 const ownProducts = caseStudies.filter((s) => s.client === "Own product").length;
 const serviceCount = serviceGroups.reduce((n, g) => n + g.items.length, 0);
 /** Every figure comes from the site's own data, so it stays true as that changes. */
-const FACTS = [
+export type Fact = { value: number; unit: string; text: string };
+const FACTS: Fact[] = [
   { value: 7, unit: "years", text: "building production software in TypeScript, Node.js, React and PostgreSQL" },
   { value: caseStudies.length, unit: "projects", text: "shipped and shown in our work, for clients and for ourselves" },
   { value: ownProducts, unit: "products", text: "of our own that we build, host and keep running" },
   { value: serviceCount, unit: "services", text: "from a first website to fixing the software you already have" },
 ];
 
-export function Numbers() {
+export function Numbers({ facts = FACTS, note = "// in numbers" }: { facts?: Fact[]; note?: string } = {}) {
   const ref = useRef<HTMLElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   const unit = useRef<HTMLSpanElement>(null);
@@ -143,9 +145,9 @@ export function Numbers() {
   useScene(ref, (p) => {
     const root = ref.current;
     if (!root) return;
-    const seg = Math.min(FACTS.length - 1, Math.floor(p * FACTS.length));
-    const local = p * FACTS.length - seg;
-    const fact = FACTS[seg]!;
+    const seg = Math.min(facts.length - 1, Math.floor(p * facts.length));
+    const local = p * facts.length - seg;
+    const fact = facts[seg]!;
     // Count up in the first part of each fact, then hold.
     const value = Math.round(fact.value * Math.min(1, local / 0.45));
     const key = `${seg}:${value}`;
@@ -156,12 +158,13 @@ export function Numbers() {
     root.querySelectorAll<HTMLElement>(".num-fact").forEach((el, i) => el.classList.toggle("on", i === seg));
     root.querySelectorAll<HTMLElement>(".num-tick").forEach((el, i) => el.classList.toggle("on", i <= seg));
   });
-  const last = FACTS[FACTS.length - 1]!;
+  const last = facts[facts.length - 1]!;
+  const len = facts.length > 2 ? "scn-len-3" : "scn-len-2";
   return (
-    <section ref={ref} className="scn scn-pinned scn-len-3 num tone-dark" aria-labelledby="num-h">
+    <section ref={ref} className={`scn scn-pinned ${len} num tone-dark`} aria-labelledby="num-h">
       <div className="scn-pin num-pin">
         <h2 id="num-h" className="num-note">
-          {"// in numbers"}
+          {note}
         </h2>
         <p className="num-big" aria-hidden="true">
           <span ref={num}>{last.value}</span>
@@ -170,8 +173,8 @@ export function Numbers() {
           </span>
         </p>
         <ul className="num-facts">
-          {FACTS.map((f, i) => (
-            <li key={f.unit} className={i === FACTS.length - 1 ? "num-fact on" : "num-fact"}>
+          {facts.map((f, i) => (
+            <li key={f.unit} className={i === facts.length - 1 ? "num-fact on" : "num-fact"}>
               <span className="sr-only">
                 {f.value} {f.unit}{" "}
               </span>
@@ -180,7 +183,7 @@ export function Numbers() {
           ))}
         </ul>
         <div className="num-gauge" aria-hidden="true">
-          {FACTS.map((f) => (
+          {facts.map((f) => (
             <span key={f.unit} className="num-tick on" />
           ))}
         </div>
@@ -298,6 +301,106 @@ export function FounderScene() {
             </Fragment>
           ))}
         </p>
+      </div>
+    </section>
+  );
+}
+
+/* ── Our own products: names stacked on the left, one shown at a time ─────── */
+
+function ProductVisual({ name }: { name: string }) {
+  const p = products.find((x) => x.name === name)!;
+  const v = p.feature?.visual;
+  if (v?.kind === "reels") {
+    return (
+      <div className="prd-reels">
+        {v.items.map((r) => (
+          <div className="prd-reel" key={r.src}>
+            <Image src={r.src} alt={r.alt} fill sizes="(max-width: 760px) 28vw, 200px" />
+            {r.video && <ReelVideo src={r.video} />}
+          </div>
+        ))}
+      </div>
+    );
+  }
+  // A product without its own picture uses its case study's, or a plain name card.
+  const shot =
+    v?.kind === "shot"
+      ? v
+      : (() => {
+          const m = caseStudies.find((c) => c.name === name)?.media;
+          return m?.kind === "image" ? m : null;
+        })();
+  if (shot) {
+    return (
+      <div className="prd-shot">
+        <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 760px) 92vw, 640px" />
+      </div>
+    );
+  }
+  return (
+    <div className="prd-card tone-dark" aria-hidden="true">
+      <span>{p.name}</span>
+      <span className="prd-card-status">{p.status}</span>
+    </div>
+  );
+}
+
+export function ProductReel({ heading = "We run our own products too" }: { heading?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const at = useRef(-1);
+  useScene(ref, (p) => {
+    const root = ref.current;
+    if (!root) return;
+    const i = Math.min(products.length - 1, Math.floor(p * products.length * 0.999));
+    if (i === at.current) return;
+    at.current = i;
+    root.querySelectorAll<HTMLElement>(".prd-name, .prd-panel").forEach((el) => el.classList.toggle("on", Number(el.dataset.i) === i));
+  });
+  return (
+    <section ref={ref} className="scn scn-pinned scn-len-3 prd tone-sage" aria-labelledby="prd-h">
+      <div className="scn-pin prd-pin">
+        <div className="prd-head">
+          <h2 id="prd-h">{heading}</h2>
+          <p>Building and running our own software keeps us honest about what it takes to keep something working.</p>
+        </div>
+        <ol className="prd-names" aria-hidden="true">
+          {products.map((p, i) => (
+            <li key={p.name} data-i={i} className={i === 0 ? "prd-name on" : "prd-name"}>
+              <span className="prd-no">{two(i + 1)}</span>
+              <span className="prd-word">{p.name}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="prd-stage">
+          {products.map((p, i) => (
+            <article key={p.name} data-i={i} className={i === 0 ? "prd-panel on" : "prd-panel"}>
+              <ProductVisual name={p.name} />
+              <div className="prd-text">
+                <h3>
+                  {p.name} <span className="prd-status">{p.status}</span>
+                </h3>
+                <p>{p.what}</p>
+                <p className="prd-who">{p.who}</p>
+                <p className="prd-links">
+                  <a className="chp-link" href={p.url} rel="noopener">
+                    <Roll>{p.linkLabel}</Roll>
+                  </a>
+                  {p.feature?.caseStudy && (
+                    <Link className="chp-link" href={`/work#${p.feature.caseStudy}`}>
+                      <Roll>How we built it</Roll>
+                    </Link>
+                  )}
+                  {p.more && (
+                    <a className="chp-link" href={p.more.url} rel="noopener">
+                      <Roll>{p.more.label}</Roll>
+                    </a>
+                  )}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

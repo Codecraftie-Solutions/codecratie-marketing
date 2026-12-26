@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/utils/metadata";
-import { products } from "@/lib/data/products";
 import { PageHead } from "@/components/layout/PageHead";
 import { Cta } from "@/components/home/Sections";
+import { ProductReel } from "@/components/home/Scenes";
 
 export const metadata = pageMetadata({
   title: "Products",
@@ -13,36 +13,11 @@ export default function Page() {
   return (
     <>
       <PageHead
+        note={["Products", "Built and run in Lagos", "4 in all"]}
         title="Our products"
         lede="Software we build, run and support ourselves. The same engineering goes into client work."
       />
-      <section className="section section-tight">
-        <div className="wrap">
-          <ul className="product-list product-list-full">
-            {products.map((p) => (
-              <li key={p.name}>
-                <div className="product-top">
-                  <h2>{p.name}</h2>
-                  <span className="status">{p.status}</span>
-                </div>
-                <p>{p.what}</p>
-                <p className="muted">{p.who}</p>
-                <div className="product-links">
-                  <a className="text-link" href={p.url} rel="noopener">
-                    {p.linkLabel}
-                  </a>
-                  {p.more && (
-                    <span className="product-more">
-                      <a href={p.more.url} rel="noopener">{p.more.label}</a>
-                      {p.more.note && <span className="muted"> · {p.more.note}</span>}
-                    </span>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <ProductReel heading="Built, hosted and kept running by us" />
       <Cta />
     </>
   );

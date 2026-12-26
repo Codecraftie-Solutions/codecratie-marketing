@@ -1,8 +1,8 @@
 import { site } from "@/lib/constants/site";
 import { pageMetadata } from "@/lib/utils/metadata";
 import { Stage } from "@/components/home/Stage";
-import { Academy, Clients, Cta, ProductsStrip } from "@/components/home/Sections";
-import { Chapters, FounderScene, MoreWork, Numbers, WhatWeDo } from "@/components/home/Scenes";
+import { Academy, Clients, Cta } from "@/components/home/Sections";
+import { Chapters, FounderScene, MoreWork, Numbers, ProductReel, WhatWeDo } from "@/components/home/Scenes";
 import { Statement } from "@/components/motion/Statement";
 
 export const metadata = pageMetadata({
@@ -25,7 +25,7 @@ export default function Home() {
       <MoreWork />
       <WhatWeDo />
       <Numbers />
-      <ProductsStrip />
+      <ProductReel />
       <FounderScene />
       <Academy />
       <Cta />

@@ -35,13 +35,24 @@ function Visual({ media }: { media: Media }) {
 }
 
 /** One project: what it is, then the facts as a short list a reader can scan. */
-export function CaseStudy({ study, heading = "h3", detailed = false }: { study: Study; heading?: "h2" | "h3"; detailed?: boolean }) {
+export function CaseStudy({
+  study,
+  heading = "h3",
+  detailed = false,
+  reveal = true,
+}: {
+  study: Study;
+  heading?: "h2" | "h3";
+  detailed?: boolean;
+  /** Off where the surrounding scene animates the picture itself. */
+  reveal?: boolean;
+}) {
   const H = heading;
   // The homepage shows the summary only; the full write-up lives on /work.
   const facts = detailed ? study.facts : [];
   return (
     <article className="case" id={study.slug}>
-      <div className="case-visual" data-reveal="wipe" data-vt style={{ viewTransitionName: `case-${study.slug}` }}>
+      <div className="case-visual" data-reveal={reveal ? "wipe" : undefined} data-vt style={{ viewTransitionName: `case-${study.slug}` }}>
         <Visual media={study.media} />
       </div>
       <div className="case-text">
