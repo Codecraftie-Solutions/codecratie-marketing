@@ -27,6 +27,10 @@
   --indigo-line: #24372c;
   --dye-light: #cff27a;
   --mortar: #c9d0c6;
+  --sage: #c6d1bf;
+  --on-sage: #0c1a13;
+  --on-sage-muted: #46554b;
+  --sage-line: #a7b4a1;
   --radius: 14px;
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
@@ -45,6 +49,10 @@
   --indigo: #050b08;
   --indigo-line: #1d2e24;
   --mortar: #1a2a21;
+  --sage: #18261e;
+  --on-sage: #e8f0ea;
+  --on-sage-muted: #9db0a3;
+  --sage-line: #2b3d32;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -61,6 +69,10 @@
     --indigo: #050b08;
     --indigo-line: #1d2e24;
     --mortar: #1a2a21;
+    --sage: #18261e;
+    --on-sage: #e8f0ea;
+    --on-sage-muted: #9db0a3;
+    --sage-line: #2b3d32;
     color-scheme: dark;
   }
 }
@@ -1821,5 +1833,639 @@ html:not(.motion) .stg-card,
   .stg-still {
     left: 50%;
     top: 46%;
+  }
+}
+
+
+/* ── Scenes: the homepage after the opening ─────────────────────────────
+   Each scene gets --p (0 to 1) from script and derives its own timings from
+   it. Without motion --p is 1 and every exit is 0, so each scene shows
+   complete and still. Bands alternate forest ink and sage, as one long film. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.scn {
+  --p: 1;
+  --grow: 1;
+  --rise: 1;
+  --fade: 1;
+  --out: 0;
+  position: relative;
+}
+html.motion .scn {
+  --p: 0;
+}
+.scn-pin {
+  position: relative;
+  height: max(640px, calc(100vh - 72px));
+  overflow: hidden;
+}
+html.motion .scn-pinned.scn-len-2 {
+  height: 240vh;
+}
+html.motion .scn-pinned.scn-len-3 {
+  height: 330vh;
+}
+html.motion .scn-pinned .scn-pin {
+  position: sticky;
+  top: 72px;
+}
+.tone-dark {
+  --tone-muted: var(--on-indigo-muted);
+  --tone-line: var(--indigo-line);
+  --tone-pick: var(--lime);
+  background: var(--indigo);
+  color: var(--on-indigo);
+}
+.tone-sage {
+  --tone-muted: var(--on-sage-muted);
+  --tone-line: var(--sage-line);
+  --tone-pick: var(--accent);
+  background: var(--sage);
+  color: var(--on-sage);
+}
+.tone-dark :is(h2, h3),
+.tone-sage :is(h2, h3) {
+  color: inherit;
+}
+.scn-mono,
+.chp-specs,
+.chp-num,
+.chp-label,
+.num-note,
+.fdr-note,
+.wwd-group h3,
+.more-no,
+.wwd-no {
+  font: 400 0.72rem/1.4 var(--font-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.chp-link {
+  color: var(--tone-pick, var(--accent));
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chp-link:hover {
+  color: inherit;
+}
+
+/* Chapter: intro and specs at the top, the work opening in the middle, the
+   name rising from the bottom edge, and leaving upwards as the next comes. */
+html.motion .chp {
+  --grow: clamp(0, calc(var(--p) * 2.4), 1);
+  --rise: clamp(0, calc((var(--p) - 0.1) * 3.4), 1);
+  --fade: clamp(0, calc((var(--p) - 0.04) * 5), 1);
+  --out: clamp(0, calc((var(--p) - 0.82) * 5.5), 1);
+}
+.chp-pin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 18px 28px;
+  padding: 28px var(--gutter) 0;
+}
+.chp-intro {
+  grid-column: 1 / 3;
+  max-width: 38ch;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  opacity: calc(var(--fade) - var(--out));
+  transform: translateY(calc((1 - var(--fade)) * 16px));
+}
+.chp-specs {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  color: var(--tone-muted);
+  opacity: calc(var(--fade) - var(--out));
+}
+.chp-num,
+.chp-label {
+  grid-row: 2;
+  align-self: center;
+  color: var(--tone-muted);
+}
+.chp-num {
+  grid-column: 1;
+}
+.chp-label {
+  grid-column: 3;
+  justify-self: end;
+  text-align: right;
+}
+.chp-frame {
+  grid-row: 2;
+  grid-column: 2;
+  position: relative;
+  justify-self: center;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  max-width: min(66vw, 1000px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--tone-line);
+  transform: translateY(calc(var(--out) * -7%)) scale(calc(0.62 + 0.38 * var(--grow)));
+  clip-path: inset(calc((1 - var(--grow)) * 16%) round var(--radius));
+}
+.chp-frame-tall {
+  aspect-ratio: 9 / 16;
+}
+.chp-frame img,
+.chp-frame video {
+  object-fit: cover;
+  transform: scale(calc(1.22 - 0.22 * var(--grow)));
+}
+.chp-frame .reel-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.chp-frame .reel-video.on {
+  opacity: 1;
+}
+.chp-title {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: clamp(3rem, 11.5vw, 13rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  padding-bottom: 0.06em;
+}
+.chp-title span {
+  display: block;
+  transform: translateY(calc((1 - var(--rise) + var(--out)) * 105%));
+}
+
+/* The rest of the work: numbered rows that slide in one after another. */
+.more {
+  padding: clamp(72px, 10vw, 140px) 0;
+}
+html.motion .more {
+  --p: 0;
+}
+.more-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.more-head h2 {
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  max-width: 12ch;
+}
+.more-row {
+  --d: 0;
+  --in: clamp(0, calc((var(--p) - 0.1 - var(--d)) * 6), 1);
+  border-top: 1px solid var(--tone-line);
+  opacity: var(--in);
+  transform: translateX(calc((1 - var(--in)) * 48px));
+}
+.more-row:last-child {
+  border-bottom: 1px solid var(--tone-line);
+}
+.more-row:nth-child(2) {
+  --d: 0.05;
+}
+.more-row:nth-child(3) {
+  --d: 0.1;
+}
+.more-row:nth-child(4) {
+  --d: 0.15;
+}
+.more-row a {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  padding: 22px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.more-no {
+  color: var(--tone-muted);
+}
+.more-name {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.more-row a:hover .more-name {
+  transform: translateX(10px);
+}
+.more-kind,
+.more-client {
+  color: var(--tone-muted);
+}
+
+/* What we do: the two words stand at the edges with the mark turning between
+   them, then a sage panel wipes across with the services ticked in. */
+html.motion .wwd {
+  --rise: clamp(0, calc(var(--p) * 7), 1);
+  --fade: clamp(0, calc((var(--p) - 0.12) * 6), 1);
+  --wipe: clamp(0, calc((var(--p) - 0.34) * 5), 1);
+}
+.wwd {
+  --wipe: 1;
+}
+.wwd-split {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 42%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(3.2rem, 12vw, 13rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.wwd-l,
+.wwd-r {
+  display: block;
+  opacity: var(--rise);
+  transform: translateY(calc((1 - var(--rise)) * 40%));
+}
+.wwd-mark {
+  display: grid;
+  place-items: center;
+  transform: rotate(calc(var(--p) * 270deg)) scale(calc(0.7 + var(--p) * 0.9));
+}
+.wwd-mark svg {
+  width: clamp(72px, 12vw, 200px);
+  height: auto;
+}
+.wwd-lede {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 9%;
+  max-width: 40ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.4;
+  opacity: var(--fade);
+  transform: translateY(calc((1 - var(--fade)) * 18px));
+}
+.wwd-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px var(--gutter) 36px;
+  clip-path: inset(0 0 0 calc((1 - var(--wipe)) * 100%));
+}
+.wwd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  transform: translateX(calc((1 - var(--wipe)) * 12vw));
+}
+.wwd-head h2 {
+  font-weight: 600;
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.wwd-head p {
+  max-width: 32ch;
+  color: var(--tone-muted);
+  text-align: right;
+}
+.wwd-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: end;
+}
+.wwd-group h3 {
+  color: var(--tone-muted);
+  margin-bottom: 10px;
+}
+.wwd-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  align-items: baseline;
+  padding: 8px 0;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+.wwd-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-top: 1px solid var(--tone-line);
+  transform-origin: left;
+}
+.wwd-no {
+  color: var(--tone-muted);
+}
+html.motion .wwd.scn-live .wwd-row {
+  opacity: 0.2;
+  transition: opacity 0.3s;
+}
+html.motion .wwd.scn-live .wwd-row::before {
+  transform: scaleX(0);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.motion .wwd.scn-live .wwd-row.on {
+  opacity: 1;
+}
+html.motion .wwd.scn-live .wwd-row.on::before {
+  transform: scaleX(1);
+}
+
+/* In numbers: one big figure counts through the facts, a gauge fills below. */
+.num-pin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 16px 32px;
+  padding: 28px var(--gutter) 32px;
+}
+.num-note {
+  grid-column: 1 / -1;
+  color: var(--tone-muted);
+  font-weight: 400;
+}
+.num-big {
+  grid-row: 3;
+  display: flex;
+  align-items: baseline;
+  gap: 0.08em;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(7rem, 27vw, 24rem);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.num-unit {
+  font: 400 clamp(0.8rem, 1.4vw, 1.1rem) / 1 var(--font-mono), monospace;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--tone-pick);
+}
+.num-facts {
+  grid-row: 3;
+  grid-column: 2;
+  position: relative;
+  align-self: end;
+  min-height: 5.6em;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  line-height: 1.3;
+}
+.num-fact {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.35s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.num-fact.on {
+  opacity: 1;
+  transform: none;
+}
+.num-gauge {
+  grid-row: 4;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+.num-tick {
+  height: 3px;
+  background: var(--tone-line);
+  transition: background-color 0.3s;
+}
+.num-tick.on {
+  background: var(--tone-pick);
+}
+/* Still, the facts are simply a list with their figures. */
+html:not(.motion) .num-big,
+html:not(.motion) .num-gauge {
+  display: none;
+}
+html:not(.motion) .num-pin {
+  height: auto;
+}
+html:not(.motion) .num-facts {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+}
+html:not(.motion) .num-fact {
+  position: static;
+  opacity: 1;
+  transform: none;
+}
+html:not(.motion) .num .sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.6em;
+  color: var(--tone-pick);
+}
+
+/* Who you work with: the words light up as you read down. */
+.fdr {
+  padding: clamp(80px, 12vw, 170px) 0;
+}
+.fdr-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.fdr-side {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.fdr-note {
+  color: var(--tone-pick);
+  font-weight: 400;
+}
+.fdr-photo {
+  position: relative;
+  width: 132px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.fdr-photo img {
+  object-fit: cover;
+}
+.fdr-sign {
+  display: grid;
+  font-weight: 500;
+}
+.fdr-sign span {
+  color: var(--tone-muted);
+  font-weight: 400;
+  font-size: 0.92rem;
+}
+.fdr-text {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.55rem, 3.2vw, 2.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+html.motion .fdr.scn-live .sw {
+  opacity: 0.2;
+  transition: opacity 0.25s, color 0.4s;
+}
+html.motion .fdr.scn-live .sw.on {
+  opacity: 1;
+}
+html.motion .fdr.scn-live .sw.now {
+  color: var(--tone-pick);
+}
+
+/* The name at the foot of every page. */
+.footer-word {
+  overflow: hidden;
+  padding: 0 var(--gutter);
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(3.6rem, 16.5vw, 19rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+}
+html.motion .footer-word {
+  --rise: clamp(0, calc(var(--p) * 1.15), 1);
+}
+.footer-word span {
+  display: block;
+  transform: translateY(calc((1 - var(--rise)) * 70%));
+}
+
+@media (max-width: 760px) {
+  .chp-pin {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 12px;
+    padding-top: 20px;
+  }
+  .chp-intro {
+    grid-column: 1 / -1;
+    font-size: 0.98rem;
+  }
+  .chp-specs {
+    display: none;
+  }
+  .chp-num {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .chp-label {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .chp-frame {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    height: auto;
+    width: 100%;
+    max-width: none;
+    align-self: center;
+  }
+  .chp-frame-tall {
+    height: 100%;
+    width: auto;
+  }
+  .chp-title {
+    font-size: clamp(2.8rem, 15vw, 6rem);
+  }
+  .more-row a {
+    grid-template-columns: 2.6em minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  .more-kind,
+  .more-client {
+    grid-column: 2;
+    font-size: 0.9rem;
+  }
+  .wwd-split {
+    flex-direction: column;
+    align-items: stretch;
+    top: 36%;
+  }
+  .wwd-r {
+    text-align: right;
+  }
+  .wwd-panel {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    gap: 12px;
+  }
+  .wwd-head p {
+    display: none;
+  }
+  .wwd-groups {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .wwd-group h3 {
+    margin-bottom: 2px;
+  }
+  .wwd-row {
+    padding: 3px 0;
+    font-size: 0.86rem;
+  }
+  .num-pin {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  }
+  .num-big {
+    grid-row: 3;
+  }
+  .num-facts {
+    grid-row: 4;
+    grid-column: 1;
+  }
+  .num-gauge {
+    grid-row: 5;
+  }
+  .fdr-inner {
+    grid-template-columns: 1fr;
   }
 }

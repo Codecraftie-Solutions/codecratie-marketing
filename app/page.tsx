@@ -1,7 +1,8 @@
 import { site } from "@/lib/constants/site";
 import { pageMetadata } from "@/lib/utils/metadata";
 import { Stage } from "@/components/home/Stage";
-import { Academy, Clients, Cta, Founder, ProductsStrip, SelectedWork, Services } from "@/components/home/Sections";
+import { Academy, Clients, Cta, ProductsStrip } from "@/components/home/Sections";
+import { Chapters, FounderScene, MoreWork, Numbers, WhatWeDo } from "@/components/home/Scenes";
 import { Statement } from "@/components/motion/Statement";
 
 export const metadata = pageMetadata({
@@ -17,13 +18,15 @@ export default function Home() {
       <Stage />
       <Clients />
       <Statement
-        note="// what we do"
-        text="Most of our clients arrive with a problem, not a specification. We work out what to build, build it, and keep it running."
+        note="// what we have shipped"
+        text="Every project starts with a business problem. Here are some we have solved, for clients and for ourselves."
       />
-      <SelectedWork />
-      <Services />
+      <Chapters />
+      <MoreWork />
+      <WhatWeDo />
+      <Numbers />
       <ProductsStrip />
-      <Founder />
+      <FounderScene />
       <Academy />
       <Cta />
     </>
