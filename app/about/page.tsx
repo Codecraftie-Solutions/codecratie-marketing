@@ -2,12 +2,12 @@ import { pageMetadata } from "@/lib/utils/metadata";
 import { site } from "@/lib/constants/site";
 import { PageHead } from "@/components/layout/PageHead";
 import { Cta } from "@/components/home/Sections";
-import { FounderScene } from "@/components/home/Scenes";
+import { StudioScene } from "@/components/home/Scenes";
 import { Band } from "@/components/motion/Band";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: "Code-Craftie Solutions (CodeCraftie) is a registered software studio in Lagos, led by Ignatius Sani. We build business software, run CatalogFlow, and teach through Code-Craftie Academy.",
+  description: "Code-Craftie Solutions (CodeCraftie) is a registered software studio in Lagos. We build business software, run CatalogFlow, and teach through Code-Craftie Academy.",
   path: "/about",
 });
 
@@ -24,12 +24,12 @@ export default function Page() {
         <div className="wrap split">
           <div className="split-head band-rise"><h2>CodeCraftie, the company</h2></div>
           <div>
-            <p>CodeCraftie is the brand name used by {site.legalName}, a software studio registered in Nigeria as {site.registration}. Led by {"Ignatius Sani"}, we design, build and look after websites, web and mobile apps and business systems from Lagos, and advise teams on technology.</p>
+            <p>CodeCraftie is the brand name used by {site.legalName}, a software studio registered in Nigeria as {site.registration}. We design, build and look after websites, web and mobile apps and business systems from Lagos, and advise teams on technology.</p>
             <p>Our official company website is <a href={site.url}>www.codecraftie.com</a>. <a href={site.academyUrl}>Code-Craftie Academy</a> is our training arm. <a href="https://catalogflow.codecraftie.com/">CatalogFlow</a> is our product for creating videos from product catalogs.</p>
           </div>
         </div>
       </Band>
-      <FounderScene />
+      <StudioScene />
       <Band tone="sage" className="section">
         <div className="wrap split">
           <div className="split-head band-rise">

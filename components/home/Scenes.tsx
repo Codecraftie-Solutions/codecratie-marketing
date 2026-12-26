@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useRef } from "react";
 import { caseStudies, type CaseStudy } from "@/lib/data/work";
-import { founder, serviceGroups } from "@/lib/data/content";
+import { serviceGroups, studio } from "@/lib/data/content";
 import { products } from "@/lib/data/products";
 import { Mark } from "@/components/brand/Logo";
 import { ReelVideo } from "@/components/home/ReelVideo";
@@ -131,7 +131,6 @@ const serviceCount = serviceGroups.reduce((n, g) => n + g.items.length, 0);
 /** Every figure comes from the site's own data, so it stays true as that changes. */
 export type Fact = { value: number; unit: string; text: string };
 const FACTS: Fact[] = [
-  { value: 7, unit: "years", text: "building production software in TypeScript, Node.js, React and PostgreSQL" },
   { value: caseStudies.length, unit: "projects", text: "shipped and shown in our work, for clients and for ourselves" },
   { value: ownProducts, unit: "products", text: "of our own that we build, host and keep running" },
   { value: serviceCount, unit: "services", text: "from a first website to fixing the software you already have" },
@@ -251,9 +250,9 @@ export function WhatWeDo() {
   );
 }
 
-/* ── Who you work with: the words light up as you read down ──────────────── */
+/* ── How you work with us: the words light up as you read down ───────────── */
 
-export function FounderScene() {
+export function StudioScene() {
   const ref = useRef<HTMLElement>(null);
   const words = useRef<HTMLElement[] | null>(null);
   const lit = useRef(-1);
@@ -275,7 +274,7 @@ export function FounderScene() {
     },
     "pass"
   );
-  const text = founder.text.join(" ");
+  const text = studio.text;
   return (
     <section ref={ref} className="scn fdr tone-dark" aria-labelledby="fdr-h">
       <div className="wrap fdr-inner">
@@ -283,16 +282,13 @@ export function FounderScene() {
           <h2 id="fdr-h" className="fdr-note">
             {"// who you work with"}
           </h2>
-          <div className="fdr-photo">
-            <Image src={founder.photo} alt={`${founder.name}, ${founder.role}`} fill sizes="160px" />
-          </div>
           <p className="fdr-sign">
-            {founder.name}
-            <span>{founder.role}</span>
+            Code-Craftie Solutions
+            <span>Software studio, Lagos</span>
           </p>
-          <a className="chp-link" href={founder.linkedin} rel="noopener">
-            <Roll>Ignatius on LinkedIn</Roll>
-          </a>
+          <Link className="chp-link" href="/start">
+            <Roll>Start a project</Roll>
+          </Link>
         </div>
         <p className="fdr-text">
           {text.split(" ").map((w, i) => (

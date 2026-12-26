@@ -1,5 +1,5 @@
 import { site } from "@/lib/constants/site";
-import { founder, serviceGroups } from "@/lib/data/content";
+import { serviceGroups } from "@/lib/data/content";
 
 /** Only facts that are actually known: the registered name and address, no phone, founding date or headcount. */
 export function JsonLd() {
@@ -36,14 +36,6 @@ export function JsonLd() {
       })),
     },
     logo: `${site.url}/icon.svg`,
-    founder: {
-      "@type": "Person",
-      "@id": `${site.url}/about#founder`,
-      name: founder.name,
-      jobTitle: founder.role,
-      image: `${site.url}${founder.photo}`,
-      sameAs: [founder.linkedin],
-    },
     ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
   };
   const graph = { "@context": "https://schema.org", "@graph": [data, {

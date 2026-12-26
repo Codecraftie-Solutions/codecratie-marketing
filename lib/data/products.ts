@@ -66,7 +66,6 @@ export const products: Product[] = [
     who: "Agencies and teams running apps in Docker on their own servers. Run the agent yourself for free, or we set it up and send you and each client a monthly report with your logo.",
     url: "https://shaida.codecraftie.com",
     linkLabel: "Visit Shaida",
-    more: { url: "https://github.com/ignatius22/atlas", label: "Source on GitHub", note: "Apache 2.0" },
     feature: {
       visual: {
         kind: "shot",
