@@ -2297,6 +2297,9 @@ html:not(.motion) .num .sr-only {
   width: auto;
   height: auto;
   clip: auto;
+  clip-path: none;
+  margin: 0;
+  overflow: visible;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.6em;
   color: var(--tone-pick);
@@ -2887,4 +2890,37 @@ html:not(.motion) .prd-card {
     height: auto;
     aspect-ratio: 16 / 10;
   }
+}
+
+/* Still, each product is a row: its picture beside what it does. */
+@media (min-width: 761px) {
+  html:not(.motion) .prd-panel {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+  }
+}
+html:not(.motion) .prd-card {
+  aspect-ratio: 16 / 10;
+}
+
+/* Over a forest-ink or sage band, the header takes the band's colours, so
+   the page reads as one surface, as in the reference. */
+.site-header.head-dark {
+  --bg: var(--indigo);
+  --ink: var(--on-indigo);
+  --muted: var(--on-indigo-muted);
+  --line: var(--indigo-line);
+  --accent: var(--lime);
+  --accent-hover: var(--dye-light);
+  --on-accent: var(--on-lime);
+  color: var(--ink);
+}
+.site-header.head-sage {
+  --bg: var(--sage);
+  --ink: var(--on-sage);
+  --muted: var(--on-sage-muted);
+  --line: var(--sage-line);
+  color: var(--ink);
 }
