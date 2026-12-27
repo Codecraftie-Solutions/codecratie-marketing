@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { HeroMotion } from "@/components/home/HeroMotion";
+import { StickerDrag } from "@/components/home/StickerDrag";
 
 export type PageSticker = { src: string; label: string; href: string; fit?: string };
 
@@ -27,6 +28,7 @@ export function PageHead({
     <section className="ph-hero ph-page" data-tone="light">
       <div className="ph-card ph-card-page">
         {stickers.length > 0 && <HeroMotion />}
+        {stickers.length > 0 && <StickerDrag />}
         <div className="ph-hero-copy">
           {note && <p className="ph-kicker">{note.join(" · ")}</p>}
           <h1>{title}</h1>

@@ -6,6 +6,7 @@ import { cta, hero, process, serviceGroups } from "@/lib/data/content";
 import { caseStudies, type CaseStudy } from "@/lib/data/work";
 import { ReelVideo } from "@/components/home/ReelVideo";
 import { HeroMotion } from "@/components/home/HeroMotion";
+import { StickerDrag } from "@/components/home/StickerDrag";
 import { Roll } from "@/components/motion/Roll";
 
 /**
@@ -32,6 +33,10 @@ export function PetrolHero() {
     <section className="ph-hero" aria-labelledby="ph-hero-h" data-tone="light">
       <div className="ph-card">
         <HeroMotion />
+        <StickerDrag />
+        <p className="ph-hand ph-drag-hint" aria-hidden="true">
+          go on, drag one ↖
+        </p>
         <div className="ph-hero-copy">
           <p className="ph-kicker">Software studio · Lagos</p>
           <h1 id="ph-hero-h">{hero.title}</h1>
@@ -95,7 +100,15 @@ export function PetrolServices() {
           <span className="ph-count" aria-hidden="true">
             01—03
           </span>
-          <h2 id="ph-services-h">Everything your software needs, in one place</h2>
+          <h2 id="ph-services-h">
+            Everything your software needs,{" "}
+            <span className="ph-scribble" data-reveal="draw">
+              in one place
+              <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 15 C 60 5, 110 21, 160 12 S 250 5, 296 14" pathLength={1} />
+              </svg>
+            </span>
+          </h2>
         </div>
         <div className="ph-bento">
           {serviceGroups.map((g, i) => (
@@ -212,6 +225,9 @@ export function PetrolWork() {
             All case studies →
           </Link>
         </div>
+        <p className="ph-hand ph-hand-work" aria-hidden="true" data-reveal="write">
+          ↙ it checks our own backups every night
+        </p>
         <ul className="ph-work">
           {picks.map((s, i) => (
             <WorkCard key={s.slug} study={s} n={i} />
@@ -219,6 +235,47 @@ export function PetrolWork() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Puts a hand-drawn circle round one phrase of a sentence, if it is there. */
+function circled(text: string, phrase: string) {
+  const i = text.indexOf(phrase);
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <span className="ph-circled" data-reveal="draw">
+        {phrase}
+        <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 8 C 100 0, 20 6, 8 28 C -2 50, 90 58, 150 52 C 196 46, 200 18, 160 10 C 140 6, 120 8, 104 12" pathLength={1} />
+        </svg>
+      </span>
+      {text.slice(i + phrase.length)}
+    </>
+  );
+}
+
+/** A slow band of everything we do, in big outlined type. Decorative: the same list is in the bento above. */
+export function PetrolMarquee() {
+  const items = serviceGroups.flatMap((g) => g.items.map((s) => s.title));
+  const run = (
+    <span className="ph-marquee-run">
+      {items.map((t, i) => (
+        <span key={t} className={i % 3 === 1 ? "ph-mq-fill" : undefined}>
+          {t}
+          <span className="ph-mq-dot">✦</span>
+        </span>
+      ))}
+    </span>
+  );
+  return (
+    <div className="ph-marquee" aria-hidden="true">
+      <div className="ph-marquee-track">
+        {run}
+        {run}
+      </div>
+    </div>
   );
 }
 
@@ -231,7 +288,7 @@ export function PetrolCta() {
         <p className="ph-kicker">{process.map((p) => p.title).join(" · ")}</p>
         <h2 id="ph-cta-h">{cta.title}</h2>
         <p className="ph-cta-text">
-          {cta.text} {scope?.get} {build?.get}
+          {cta.text} {circled(scope?.get ?? "", "fixed price")} {build?.get}
         </p>
         <div className="ph-actions ph-actions-center">
           <Link className="ph-btn" href="/start">

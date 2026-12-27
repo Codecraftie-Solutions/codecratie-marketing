@@ -1,6 +1,6 @@
 import { site } from "@/lib/constants/site";
 import { pageMetadata } from "@/lib/utils/metadata";
-import { PetrolClients, PetrolCta, PetrolFeature, PetrolHero, PetrolServices, PetrolWork } from "@/components/home/Petrol";
+import { PetrolClients, PetrolCta, PetrolFeature, PetrolHero, PetrolMarquee, PetrolServices, PetrolWork } from "@/components/home/Petrol";
 
 export const metadata = pageMetadata({
   title: `Software Design, Development and Consulting in Lagos | ${site.name}`,
@@ -15,6 +15,7 @@ export default function Home() {
       <PetrolHero />
       <PetrolClients />
       <PetrolServices />
+      <PetrolMarquee />
       <PetrolFeature />
       <PetrolWork />
       <PetrolCta />
