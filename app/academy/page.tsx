@@ -2,7 +2,6 @@ import { pageMetadata } from "@/lib/utils/metadata";
 import { site } from "@/lib/constants/site";
 import { academy } from "@/lib/data/content";
 import { PageHead } from "@/components/layout/PageHead";
-import { Numbers } from "@/components/home/Scenes";
 
 export const metadata = pageMetadata({
   title: "Academy",
@@ -14,19 +13,39 @@ export default function Page() {
   return (
     <>
       <PageHead note={["CodeCraftie Academy", "Our training arm", "Beginners welcome"]} title={academy.title} lede={academy.text}>
-        <div className="actions">
-          <a className="btn btn-primary" href={site.academyUrl} rel="noopener">
+        <div className="ph-actions">
+          <a className="ph-btn" href={site.academyUrl} rel="noopener">
             {academy.cta}
+            <span className="ph-btn-arrow" aria-hidden="true">
+              →
+            </span>
           </a>
         </div>
       </PageHead>
-      <Numbers
-        note="// the programme"
-        facts={[
-          { value: 8, unit: "weeks", text: "of Software Engineering and AI Foundations, from complete beginner to first real projects" },
-          { value: 2, unit: "a week", text: "live sessions, with Career Launch and 1:1 Pro adding portfolio reviews and interview preparation" },
-        ]}
-      />
+      <section className="ph-section" aria-labelledby="prog-h">
+        <div className="wrap">
+          <div className="ph-head">
+            <span className="ph-count" aria-hidden="true">
+              01—02
+            </span>
+            <h2 id="prog-h">The programme</h2>
+          </div>
+          <div className="ph-bento">
+            <article className="ph-tile ph-tile-lime ac-tile" data-reveal="rise">
+              <p className="ac-big">
+                8 <span>weeks</span>
+              </p>
+              <p>of Software Engineering and AI Foundations, from complete beginner to first real projects.</p>
+            </article>
+            <article className="ph-tile ph-tile-petrol ac-tile" data-reveal="rise" style={{ "--d": "100ms" } as React.CSSProperties}>
+              <p className="ac-big">
+                2 <span>a week</span>
+              </p>
+              <p>live sessions, with Career Launch and 1:1 Pro adding portfolio reviews and interview preparation.</p>
+            </article>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

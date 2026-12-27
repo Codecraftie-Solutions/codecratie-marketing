@@ -2,8 +2,7 @@ import { pageMetadata } from "@/lib/utils/metadata";
 import { caseStudies } from "@/lib/data/work";
 import { CaseStudy } from "@/components/work/CaseStudy";
 import { PageHead } from "@/components/layout/PageHead";
-import { Cta } from "@/components/home/Sections";
-import { Band } from "@/components/motion/Band";
+import { PetrolCta } from "@/components/home/Petrol";
 
 export const metadata = pageMetadata({
   title: "Work",
@@ -18,19 +17,19 @@ export default function Page() {
         note={["Case studies", `${caseStudies.length} projects`, "Clients and our own"]}
         title="Work we have shipped"
         lede="Live products and client sites: what each one does and what we built."
+        stickers={[
+          { src: "/work/catalogflow/amara-leather-flash-sale.jpg", label: "CatalogFlow", href: "#catalogflow" },
+          { src: "/work/wdni/hero.jpg", label: "WDNI Mobility", href: "#wdni", fit: "30% top" },
+        ]}
       />
-      {caseStudies.map((s, i) => (
-        <Band key={s.slug} tone={i % 2 ? "sage" : "dark"} className="case-scn">
-          <div className="wrap">
-            <p className="case-big" aria-hidden="true">
-              <span className="case-big-no">{String(i + 1).padStart(2, "0")}</span>
-              <span className="case-big-name">{s.name}</span>
-            </p>
-            <CaseStudy study={s} heading="h2" detailed reveal={false} />
-          </div>
-        </Band>
-      ))}
-      <Cta />
+      <section className="cs-list" aria-label="Case studies">
+        <div className="wrap">
+          {caseStudies.map((s, i) => (
+            <CaseStudy key={s.slug} study={s} n={i} />
+          ))}
+        </div>
+      </section>
+      <PetrolCta />
     </>
   );
 }
