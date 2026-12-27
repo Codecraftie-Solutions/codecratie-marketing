@@ -5,6 +5,7 @@ import { site } from "@/lib/constants/site";
 import { cta, hero, process, serviceGroups } from "@/lib/data/content";
 import { caseStudies, type CaseStudy } from "@/lib/data/work";
 import { ReelVideo } from "@/components/home/ReelVideo";
+import { HeroMotion } from "@/components/home/HeroMotion";
 import { Roll } from "@/components/motion/Roll";
 
 /**
@@ -30,6 +31,7 @@ export function PetrolHero() {
   return (
     <section className="ph-hero" aria-labelledby="ph-hero-h">
       <div className="ph-card">
+        <HeroMotion />
         <div className="ph-hero-copy">
           <p className="ph-kicker">Software studio · Lagos</p>
           <h1 id="ph-hero-h">{hero.title}</h1>
@@ -47,8 +49,8 @@ export function PetrolHero() {
           </div>
         </div>
         <ul className="ph-stickers" aria-label="Some of our work">
-          {STICKERS.map((s) => (
-            <li key={s.label} className={`ph-sticker ${s.pos}`}>
+          {STICKERS.map((s, i) => (
+            <li key={s.label} className={`ph-sticker ${s.pos}`} style={{ "--n": i } as CSSProperties}>
               <Link href={s.href}>
                 <span className="ph-sticker-img">
                   <Image src={s.src} alt="" fill sizes="240px" style={{ objectPosition: s.fit ?? "center top" }} />
@@ -97,7 +99,12 @@ export function PetrolServices() {
         </div>
         <div className="ph-bento">
           {serviceGroups.map((g, i) => (
-            <article key={g.title} className={`ph-tile ${TONES[i % TONES.length]}`}>
+            <article
+              key={g.title}
+              className={`ph-tile ${TONES[i % TONES.length]}`}
+              data-reveal="rise"
+              style={{ "--d": `${i * 90}ms` } as CSSProperties}
+            >
               <span className="ph-tile-n" aria-hidden="true">
                 0{i + 1}
               </span>
@@ -112,7 +119,7 @@ export function PetrolServices() {
               </ul>
             </article>
           ))}
-          <figure className="ph-tile ph-tile-shot">
+          <figure className="ph-tile ph-tile-shot" data-reveal="rise" style={{ "--d": "270ms" } as CSSProperties}>
             <Image
               src="/work/experimentlab/results-verdict.jpg"
               alt="ExperimentLab, one of our own products, giving a test result in plain words"
@@ -142,11 +149,11 @@ export function PetrolFeature() {
               <Roll>How we built it</Roll>
             </Link>
           </div>
-          <p className="ph-hand ph-hand-lime" aria-hidden="true">
+          <p className="ph-hand ph-hand-lime" aria-hidden="true" data-reveal="write">
             real projects, not stock photos ↘
           </p>
         </div>
-        <div className="ph-feature-shot">
+        <div className="ph-feature-shot" data-reveal="swing">
           <div className="ph-feature-img" style={vt(wdni.slug)}>
             <Image
               src="/work/wdni/hero.jpg"
@@ -167,10 +174,10 @@ export function PetrolFeature() {
   );
 }
 
-function WorkCard({ study }: { study: CaseStudy }) {
+function WorkCard({ study, n }: { study: CaseStudy; n: number }) {
   const m = study.media;
   return (
-    <li>
+    <li data-reveal="rise" style={{ "--d": `${n * 110}ms` } as CSSProperties}>
       <Link href={`/work#${study.slug}`} className="ph-work-card">
         {m.kind === "reels" ? (
           <span className="ph-work-visual ph-work-reels" style={vt(study.slug)}>
@@ -206,8 +213,8 @@ export function PetrolWork() {
           </Link>
         </div>
         <ul className="ph-work">
-          {picks.map((s) => (
-            <WorkCard key={s.slug} study={s} />
+          {picks.map((s, i) => (
+            <WorkCard key={s.slug} study={s} n={i} />
           ))}
         </ul>
       </div>
@@ -220,7 +227,7 @@ export function PetrolCta() {
   const build = process.find((p) => p.title === "Build");
   return (
     <section className="ph-cta" aria-labelledby="ph-cta-h">
-      <div className="wrap ph-cta-inner">
+      <div className="wrap ph-cta-inner" data-reveal="rise">
         <p className="ph-kicker">{process.map((p) => p.title).join(" · ")}</p>
         <h2 id="ph-cta-h">{cta.title}</h2>
         <p className="ph-cta-text">
@@ -237,7 +244,7 @@ export function PetrolCta() {
             Email us
           </a>
         </div>
-        <p className="ph-hand" aria-hidden="true">
+        <p className="ph-hand" aria-hidden="true" data-reveal="write">
           or just send us a WhatsApp ↑
         </p>
       </div>

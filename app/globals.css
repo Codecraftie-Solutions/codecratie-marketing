@@ -3157,3 +3157,110 @@ a.ph-sticker:hover {
 .ph-cta .ph-hand {
   rotate: 5deg;
 }
+
+/* ── Petrol motion ─────────────────────────────────────────────────────────
+   All of it depends on html.motion (set only when the visitor has not asked
+   for reduced motion) or html.reveal-ready (set by Reveal.tsx), so with
+   motion reduced or no script the page is simply there, complete and still. */
+
+/* Hero on load: the words settle in, then the stickers drop in one by one. */
+html.motion .ph-hero-copy > * {
+  animation: fade-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+html.motion .ph-hero-copy > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+html.motion .ph-hero-copy > :nth-child(3) {
+  animation-delay: 0.22s;
+}
+html.motion .ph-hero-copy > :nth-child(4) {
+  animation-delay: 0.32s;
+}
+html.motion .ph-sticker:not(.ph-sticker-overlap) {
+  animation: sticker-drop 0.9s calc(0.45s + var(--n, 0) * 0.12s) cubic-bezier(0.3, 1.45, 0.45, 1) both;
+}
+@keyframes sticker-drop {
+  from {
+    opacity: 0;
+    scale: 0.45;
+    rotate: -24deg;
+  }
+}
+/* Then each one floats, out of step with the others. */
+html.motion .ph-stickers .ph-sticker a {
+  animation: sticker-float 5.5s calc(1.4s + var(--n, 0) * -1.3s) ease-in-out infinite;
+}
+@keyframes sticker-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+/* Desktop: they drift with the pointer and rise at different speeds on scroll
+   (--mx, --my, --sy come from HeroMotion.tsx). */
+@media (min-width: 901px) {
+  html.motion .ph-stickers .ph-sticker {
+    translate: calc(var(--mx, 0) * var(--depth) * 1px)
+      calc((var(--my, 0) * var(--depth) - var(--sy, 0) * var(--lift)) * 1px);
+    transition: translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ph-st-1 {
+    --depth: 34;
+    --lift: 0.1;
+  }
+  .ph-st-2 {
+    --depth: -40;
+    --lift: 0.18;
+  }
+  .ph-st-3 {
+    --depth: 46;
+    --lift: 0.05;
+  }
+  .ph-st-4 {
+    --depth: -28;
+    --lift: 0.13;
+  }
+}
+
+/* On scroll: tiles, cards and the ask rise into place, staggered by --d. */
+html.reveal-ready [data-reveal="rise"] {
+  transition:
+    opacity 0.7s var(--d, 0ms) ease-out,
+    translate 0.9s var(--d, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.reveal-ready [data-reveal="rise"]:not(.in) {
+  opacity: 0;
+  translate: 0 48px;
+}
+/* Handwritten notes write themselves out, left to right. */
+html.reveal-ready [data-reveal="write"] {
+  transition: clip-path 1.3s 0.35s cubic-bezier(0.5, 0, 0.3, 1);
+  clip-path: inset(-20% -10% -20% -10%);
+}
+html.reveal-ready [data-reveal="write"]:not(.in) {
+  clip-path: inset(-20% 100% -20% -10%);
+}
+/* The featured project rises in, then its CatalogFlow sticker swings onto it. */
+html.reveal-ready [data-reveal="swing"] .ph-feature-img {
+  transition:
+    opacity 0.7s ease-out,
+    translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.reveal-ready [data-reveal="swing"]:not(.in) .ph-feature-img {
+  opacity: 0;
+  translate: 0 48px;
+}
+html.reveal-ready [data-reveal="swing"] .ph-sticker-overlap {
+  transition:
+    opacity 0.4s 0.45s,
+    rotate 0.9s 0.45s cubic-bezier(0.3, 1.5, 0.45, 1),
+    scale 0.9s 0.45s cubic-bezier(0.3, 1.5, 0.45, 1);
+}
+html.reveal-ready [data-reveal="swing"]:not(.in) .ph-sticker-overlap {
+  opacity: 0;
+  rotate: -34deg;
+  scale: 0.5;
+}
