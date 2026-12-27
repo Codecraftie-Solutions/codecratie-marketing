@@ -22,7 +22,7 @@ export default function Page() {
           </a>
         </div>
       </PageHead>
-      <section className="ph-section" aria-labelledby="prog-h">
+      <section className="ph-section" aria-labelledby="prog-h" data-tone="light">
         <div className="wrap">
           <div className="ph-head">
             <span className="ph-count" aria-hidden="true">

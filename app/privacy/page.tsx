@@ -17,7 +17,7 @@ export default function Page() {
         title="Privacy Policy"
         lede="Last updated 11 October 2026"
       />
-      <section className="ph-section">
+      <section className="ph-section" data-tone="light">
         <div className="wrap legal">
           <p>
             This website is run by {site.legalName}, a business name registered

@@ -29,7 +29,7 @@ const STICKERS: Sticker[] = [
 
 export function PetrolHero() {
   return (
-    <section className="ph-hero" aria-labelledby="ph-hero-h">
+    <section className="ph-hero" aria-labelledby="ph-hero-h" data-tone="light">
       <div className="ph-card">
         <HeroMotion />
         <div className="ph-hero-copy">
@@ -70,7 +70,7 @@ export function PetrolClients() {
   const clients = caseStudies.filter((s) => s.client !== "Own product");
   if (!clients.length) return null;
   return (
-    <div className="ph-clients">
+    <div className="ph-clients" data-tone="light">
       <div className="wrap ph-clients-inner">
         <p id="ph-clients-label">Built for</p>
         <ul aria-labelledby="ph-clients-label">
@@ -89,7 +89,7 @@ const TONES = ["ph-tile-lime", "ph-tile-line", "ph-tile-petrol"];
 
 export function PetrolServices() {
   return (
-    <section className="ph-section" id="services" aria-labelledby="ph-services-h">
+    <section className="ph-section" id="services" aria-labelledby="ph-services-h" data-tone="light">
       <div className="wrap">
         <div className="ph-head">
           <span className="ph-count" aria-hidden="true">
@@ -138,7 +138,7 @@ export function PetrolFeature() {
   const wdni = bySlug("wdni");
   if (!wdni) return null;
   return (
-    <section className="ph-band tone-dark" aria-labelledby="ph-feature-h">
+    <section className="ph-band" aria-labelledby="ph-feature-h" data-tone="petrol">
       <div className="wrap ph-feature">
         <div className="ph-feature-copy">
           <p className="ph-kicker ph-kicker-lime">Work we have shipped</p>
@@ -204,7 +204,7 @@ function WorkCard({ study, n }: { study: CaseStudy; n: number }) {
 export function PetrolWork() {
   const picks = ["shaida", "catalogflow", "sunivera"].map(bySlug).filter((s): s is CaseStudy => !!s);
   return (
-    <section className="ph-section" aria-labelledby="ph-work-h">
+    <section className="ph-section" aria-labelledby="ph-work-h" data-tone="light">
       <div className="wrap">
         <div className="ph-head ph-head-split">
           <h2 id="ph-work-h">More of what we have built</h2>
@@ -226,7 +226,7 @@ export function PetrolCta() {
   const scope = process.find((p) => p.title === "Scope");
   const build = process.find((p) => p.title === "Build");
   return (
-    <section className="ph-cta" aria-labelledby="ph-cta-h">
+    <section className="ph-cta" aria-labelledby="ph-cta-h" data-tone="lime">
       <div className="wrap ph-cta-inner" data-reveal="rise">
         <p className="ph-kicker">{process.map((p) => p.title).join(" · ")}</p>
         <h2 id="ph-cta-h">{cta.title}</h2>

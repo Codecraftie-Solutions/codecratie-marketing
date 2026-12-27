@@ -24,7 +24,7 @@ export function PageHead({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="ph-hero ph-page">
+    <section className="ph-hero ph-page" data-tone="light">
       <div className="ph-card ph-card-page">
         {stickers.length > 0 && <HeroMotion />}
         <div className="ph-hero-copy">

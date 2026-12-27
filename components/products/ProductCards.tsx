@@ -44,7 +44,7 @@ function Visual({ p }: { p: Product }) {
 /** Every product we run, as cards in the petrol look. */
 export function ProductCards() {
   return (
-    <section className="ph-section" aria-labelledby="pc-h">
+    <section className="ph-section" aria-labelledby="pc-h" data-tone="light">
       <div className="wrap">
         <div className="ph-head">
           <span className="ph-count" aria-hidden="true">

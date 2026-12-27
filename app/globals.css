@@ -304,9 +304,7 @@ h3 {
   border-radius: 999px;
   border: 1px solid transparent;
 }
-.site-header.head-dark .nav ul {
-  border-color: var(--indigo-line);
-}
+
 .site-header .nav a {
   display: inline-flex;
   align-items: center;
@@ -1056,20 +1054,6 @@ html.motion .scn {
   --p: 0;
 }
 
-.tone-dark {
-  --tone-muted: var(--on-indigo-muted);
-  --tone-line: var(--indigo-line);
-  --tone-pick: var(--lime);
-  background: var(--indigo);
-  color: var(--on-indigo);
-}
-.tone-sage {
-  --tone-muted: var(--on-sage-muted);
-  --tone-line: var(--sage-line);
-  --tone-pick: var(--accent);
-  background: var(--sage);
-  color: var(--on-sage);
-}
 .tone-dark :is(h2, h3),
 .tone-sage :is(h2, h3) {
   color: inherit;
@@ -1121,21 +1105,6 @@ html.motion .footer-word {
 
 /* Inside a band, the page's own colour tokens take the band's palette, so
    any component placed in one stays readable without its own dark styles. */
-.tone-dark {
-  --ink: var(--on-indigo);
-  --muted: var(--on-indigo-muted);
-  --line: var(--indigo-line);
-  --surface: var(--indigo-line);
-  --accent: var(--lime);
-  --accent-hover: var(--dye-light);
-  --on-accent: var(--on-lime);
-}
-.tone-sage {
-  --ink: var(--on-sage);
-  --muted: var(--on-sage-muted);
-  --line: var(--sage-line);
-  --surface: var(--sage-line);
-}
 
 /* Page titles: set large, rising into place as the page opens. */
 
@@ -1167,32 +1136,13 @@ html.motion .footer-word {
 
 /* The reels' frame is forest ink; on a forest-ink band it takes the band's
    line colour so it still reads as a frame while the videos load. */
-.tone-dark .reels {
-  background: var(--indigo-line);
-}
+
 /* On a phone the picture keeps its own shape above the words. */
 
 /* Still, each product is a row: its picture beside what it does. */
 
 /* Over a forest-ink or sage band, the header takes the band's colours, so
    the page reads as one surface, as in the reference. */
-.site-header.head-dark {
-  --bg: var(--indigo);
-  --ink: var(--on-indigo);
-  --muted: var(--on-indigo-muted);
-  --line: var(--indigo-line);
-  --accent: var(--lime);
-  --accent-hover: var(--dye-light);
-  --on-accent: var(--on-lime);
-  color: var(--ink);
-}
-.site-header.head-sage {
-  --bg: var(--sage);
-  --ink: var(--on-sage);
-  --muted: var(--on-sage-muted);
-  --line: var(--sage-line);
-  color: var(--ink);
-}
 
 /* ── Petrol homepage (components/home/Petrol.tsx) ─────────────────────────
    A petrol frame around an off-white card holding the headline, with real
@@ -2242,4 +2192,225 @@ html.reveal-ready [data-reveal="swing"]:not(.in) .ph-sticker-overlap {
 /* Start: the form sits in an outlined card. */
 .form-wrap {
   margin-top: clamp(40px, 6vw, 72px);
+}
+
+/* ── Colour by section (ToneScroll.tsx) ────────────────────────────────────
+   Each section is "light", "lime" or "petrol". While the script runs
+   (html.tones), the whole page follows the tone of whichever section is
+   crossing the middle of the window: the background AND the text, line and
+   outline colours fade there together (the colour tokens are registered with
+   @property so they can be animated), so whatever is on screen is always
+   readable and the animations carry on over it. Without the script, each
+   section simply paints its own tone. The hero and footer keep their own
+   frames throughout. */
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0e1f24;
+}
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4d5c60;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d9dedb;
+}
+@property --edge {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0e1f24;
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0e3b45;
+}
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+:root {
+  --petrol-bg: #0e3b45;
+  --tone-bg: var(--bg);
+}
+:root[data-theme="dark"] {
+  --petrol-bg: #0b3039;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --petrol-bg: #0b3039;
+  }
+}
+
+/* The two non-light tones, as token sets. */
+html.tones[data-tone="lime"] body,
+html:not(.tones) body [data-tone="lime"] {
+  --ink: #0e1f24;
+  --muted: #3a4a35;
+  --line: rgba(14, 31, 36, 0.22);
+  --edge: #0e1f24;
+  --accent: #0e3b45;
+  --surface: #fbfdf5;
+}
+html.tones[data-tone="petrol"] body,
+html:not(.tones) body [data-tone="petrol"],
+.site-footer {
+  --ink: #eef4f2;
+  --muted: #b9cfd0;
+  --line: rgba(238, 244, 242, 0.2);
+  --edge: #eef4f2;
+  --accent: #d6f59b;
+  --surface: #0b3039;
+}
+html:not(.tones) body [data-tone] {
+  color: var(--ink);
+}
+html:not(.tones) body [data-tone="lime"] {
+  background: var(--lime);
+}
+html:not(.tones) body [data-tone="petrol"] {
+  background: var(--petrol-bg);
+}
+.site-footer {
+  background: var(--petrol-bg);
+  color: var(--ink);
+}
+
+/* The page colour, and the fade between tones. */
+html[data-tone="lime"] {
+  --tone-bg: var(--lime);
+}
+html[data-tone="petrol"] {
+  --tone-bg: var(--petrol-bg);
+}
+html.tones body {
+  background: var(--tone-bg);
+  color: var(--ink);
+  transition:
+    background-color 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    --ink 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    --muted 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    --line 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    --edge 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    --accent 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+    --surface 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+html.tones .ph-band {
+  background: transparent;
+}
+
+/* The hero card always keeps the base colours, whatever the page is doing. */
+.ph-card {
+  --ink: #0e1f24;
+  --muted: #4d5c60;
+  --line: #d9dedb;
+  --edge: #0e1f24;
+  --accent: #0e3b45;
+  --surface: #ffffff;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .ph-card {
+  --ink: #eaf2f0;
+  --muted: #a3babc;
+  --line: #1f3f46;
+  --edge: #eaf2f0;
+  --accent: #d6f59b;
+  --surface: #0d2a31;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ph-card {
+    --ink: #eaf2f0;
+    --muted: #a3babc;
+    --line: #1f3f46;
+    --edge: #eaf2f0;
+    --accent: #d6f59b;
+    --surface: #0d2a31;
+  }
+}
+
+/* Band content uses the tokens, so it reads on whichever colour is showing. */
+.ph-band,
+.ph-band h2 {
+  color: var(--ink);
+}
+.ph-feature-copy > p:not(.ph-kicker):not(.ph-hand) {
+  color: var(--muted);
+}
+.ph-kicker-lime,
+.ph-hand-lime {
+  color: var(--accent);
+}
+.ab-studio-text {
+  color: var(--ink);
+}
+
+/* Lime page: lime buttons turn ink so they still stand out. */
+html.tones[data-tone="lime"] .ph-btn:not(.ph-btn-ghost),
+html:not(.tones) [data-tone="lime"] .ph-btn:not(.ph-btn-ghost) {
+  background: #0e1f24;
+  color: var(--lime);
+}
+html.tones[data-tone="lime"] .ph-btn-arrow,
+html:not(.tones) [data-tone="lime"] .ph-btn-arrow {
+  background: var(--lime);
+  color: #0e1f24;
+}
+html.tones[data-tone="lime"] .ph-card .ph-btn:not(.ph-btn-ghost) {
+  background: var(--lime);
+  color: #0e1f24;
+}
+html.tones[data-tone="lime"] .cs-reels,
+html.tones[data-tone="lime"] .ph-work-reels,
+html.tones[data-tone="lime"] .ph-tile-lime,
+html:not(.tones) [data-tone="lime"] .cs-reels {
+  background: var(--petrol);
+  color: #eef4f2;
+}
+html.tones[data-tone="petrol"] .ph-tile-petrol,
+html.tones[data-tone="petrol"] .pc-visual {
+  background: #0a2a31;
+}
+.ph-btn-ghost {
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+/* The header takes the page colour once scrolled; over the hero card it keeps the card's. */
+html.tones .site-header.scrolled {
+  background: color-mix(in srgb, var(--tone-bg) 90%, transparent);
+  transition: background-color 0.9s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.25s;
+}
+html.tones .site-header:not(.scrolled) {
+  --ink: #0e1f24;
+  --muted: #4d5c60;
+  --line: #d9dedb;
+  --accent: #0e3b45;
+  color: var(--ink);
+}
+:root[data-theme="dark"].tones .site-header:not(.scrolled) {
+  --ink: #eaf2f0;
+  --muted: #a3babc;
+  --line: #1f3f46;
+  --accent: #d6f59b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]).tones .site-header:not(.scrolled) {
+    --ink: #eaf2f0;
+    --muted: #a3babc;
+    --line: #1f3f46;
+    --accent: #d6f59b;
+  }
+}
+html.tones[data-tone="petrol"] .site-header.scrolled .nav ul {
+  border-color: rgba(238, 244, 242, 0.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.tones body,
+  html.tones .site-header.scrolled {
+    transition-duration: 0.2s;
+  }
 }

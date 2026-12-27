@@ -8,7 +8,7 @@ import { FooterWord } from "@/components/layout/FooterWord";
 export function Footer() {
   const a = site.address;
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-tone="petrol">
       <div className="wrap footer-grid">
         <div>
           <Logo />

@@ -9,6 +9,7 @@ import { Reveal } from "@/components/layout/Reveal";
 import { PageTransitions } from "@/components/layout/PageTransitions";
 import { FestiveBar } from "@/components/layout/FestiveBar";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ToneScroll } from "@/components/layout/ToneScroll";
 
 // "Petrol": Archivo (wide and heavy) for headings, Inter for reading, Caveat for
 // the odd handwritten note, Geist Mono for small // code notes.
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Reveal />
         <PageTransitions />
         <SmoothScroll />
+        <ToneScroll />
       </body>
     </html>
   );

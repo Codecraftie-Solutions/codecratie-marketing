@@ -44,7 +44,12 @@ function Visual({ media }: { media: Media }) {
  */
 export function CaseStudy({ study, n }: { study: Study; n: number }) {
   return (
-    <article className={n % 2 ? "cs cs-flip" : "cs"} id={study.slug} aria-labelledby={`${study.slug}-h`}>
+    <article
+      className={n % 2 ? "cs cs-flip" : "cs"}
+      id={study.slug}
+      aria-labelledby={`${study.slug}-h`}
+      data-tone={n % 2 ? "light" : "lime"}
+    >
       <div className="cs-visual" data-reveal="rise" data-vt style={{ viewTransitionName: `case-${study.slug}` } as CSSProperties}>
         <Visual media={study.media} />
       </div>

@@ -12,17 +12,12 @@ import { Roll } from "@/components/motion/Roll";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  // The colour band just under the header, so the header can take its colours.
-  const [band, setBand] = useState<"" | "dark" | "sage">("");
 
   useEffect(() => {
     let frame = 0;
     const check = () => {
       frame = 0;
       setScrolled(window.scrollY > 8);
-      const under = document.elementFromPoint(window.innerWidth / 2, 78);
-      const tone = under?.closest(".tone-dark, .tone-sage");
-      setBand(tone ? (tone.classList.contains("tone-dark") ? "dark" : "sage") : "");
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -52,7 +47,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={["site-header", scrolled && "scrolled", band && !open && `head-${band}`].filter(Boolean).join(" ")}>
+    <header className={["site-header", scrolled && "scrolled"].filter(Boolean).join(" ")}>
       <div className="wrap bar">
         <Link href="/" aria-label="Code-Craftie Solutions, home">
           <Logo />

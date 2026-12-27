@@ -24,7 +24,7 @@ export default function Page() {
         ]}
       />
 
-      <section className="ph-section" aria-labelledby="co-h">
+      <section className="ph-section" aria-labelledby="co-h" data-tone="light">
         <div className="wrap ph-bento">
           <article className="ph-tile ph-tile-lime" data-reveal="rise">
             <span className="ph-tile-n" aria-hidden="true">
@@ -52,7 +52,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="ph-band tone-dark" aria-labelledby="studio-h">
+      <section className="ph-band" aria-labelledby="studio-h" data-tone="petrol">
         <div className="wrap ab-studio" data-reveal="rise">
           <p className="ph-kicker ph-kicker-lime" id="studio-h">
             Who you work with
@@ -61,7 +61,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="ph-section" aria-labelledby="details-h">
+      <section className="ph-section" aria-labelledby="details-h" data-tone="light">
         <div className="wrap">
           <div className="ph-head">
             <span className="ph-count" aria-hidden="true">
