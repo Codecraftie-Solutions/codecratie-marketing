@@ -66,13 +66,18 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link className="nav-cta" href="/start">
+                <Roll>Start a project</Roll>
+                <span className="nav-cta-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </li>
           </ul>
         </nav>
         <div className="bar-end">
           <ThemeToggle />
-          <Link className="btn btn-primary bar-cta" href="/start">
-            <Roll>Start a project</Roll>
-          </Link>
           <button
             type="button"
             className="menu-btn"

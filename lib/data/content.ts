@@ -12,6 +12,8 @@ export const hero = {
   title: "We build the software your business runs on.",
   sub:
     "Code-Craftie Solutions is a software studio in Lagos. We design, build and look after websites, web and mobile apps and business systems, advise teams on technology, and run products of our own.",
+  /** The one-line version under the homepage headline. */
+  short: "Websites, web and mobile apps and business systems, built and kept running by the people who wrote them.",
   primary: "Start a project",
   secondary: "See our work",
 };
