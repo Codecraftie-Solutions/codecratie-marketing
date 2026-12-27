@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Caveat, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/constants/site";
 import { Header } from "@/components/layout/Header";
@@ -9,10 +9,13 @@ import { Reveal } from "@/components/layout/Reveal";
 import { PageTransitions } from "@/components/layout/PageTransitions";
 import { FestiveBar } from "@/components/layout/FestiveBar";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ToneScroll } from "@/components/layout/ToneScroll";
 
-// "The workshop": Fraunces (a soft, crafted serif) for headings, Geist for reading, Geist Mono for // code notes.
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["opsz"], style: ["normal", "italic"] });
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+// "Petrol": Archivo (wide and heavy) for headings, Inter for reading, Caveat for
+// the odd handwritten note, Geist Mono for small // code notes.
+const display = Archivo({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["wdth"] });
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", display: "swap", weight: "600" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 // Re-render at least hourly, so dated content such as the festive greeting turns itself off.
@@ -44,7 +47,7 @@ if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches)do
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${hand.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
@@ -60,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Reveal />
         <PageTransitions />
         <SmoothScroll />
+        <ToneScroll />
       </body>
     </html>
   );

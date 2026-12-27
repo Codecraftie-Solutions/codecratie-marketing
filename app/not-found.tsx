@@ -9,14 +9,14 @@ export default function NotFound() {
       title="This page isn't here."
       lede="The link may be old, or the address may have a typo. These will get you back on track."
     >
-      <div className="actions">
-        <Link className="btn btn-primary" href="/">
+      <div className="ph-actions ph-actions-center">
+        <Link className="ph-btn" href="/">
           <Roll>Go to the home page</Roll>
         </Link>
-        <Link className="btn btn-secondary" href="/work">
+        <Link className="ph-btn ph-btn-ghost" href="/work">
           <Roll>See our work</Roll>
         </Link>
-        <Link className="btn btn-secondary" href="/start">
+        <Link className="ph-btn ph-btn-ghost" href="/start">
           <Roll>Start a project</Roll>
         </Link>
       </div>
