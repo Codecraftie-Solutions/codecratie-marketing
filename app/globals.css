@@ -1098,7 +1098,7 @@ html.motion .more {
 html.motion .footer-word {
   --rise: clamp(0, calc(var(--p) * 1.15), 1);
 }
-.footer-word span {
+.footer-word > span {
   display: block;
   transform: translateY(calc((1 - var(--rise)) * 70%));
 }
@@ -2678,4 +2678,95 @@ html.motion .ph-marquee:hover .ph-marquee-track {
   :root:not([data-theme="light"]) .ph-scribble path {
     stroke: var(--lime);
   }
+}
+
+/* ── Playful touches, round two ─────────────────────────────────────────── */
+
+/* The sent message: big, friendly, with confetti (Confetti.tsx). */
+.notice-done {
+  display: block;
+  background: var(--lime);
+  color: #0e1f24;
+  border: 2px solid #0e1f24;
+  border-radius: 28px;
+  box-shadow: 8px 10px 0 #0e1f24;
+  padding: clamp(28px, 5vw, 48px);
+}
+.notice-done:focus {
+  outline: none;
+}
+.notice-big {
+  font-family: var(--font-display), Arial, sans-serif;
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-bottom: 14px;
+}
+.notice-done .ph-hand {
+  color: #0e3b45;
+  width: fit-content;
+  margin-top: 14px;
+}
+html.motion .notice-done {
+  animation: sticker-drop 0.7s cubic-bezier(0.3, 1.45, 0.45, 1) both;
+}
+
+/* 404: a table of screenshots to tidy into a pile; they stay where dropped. */
+.nf-table {
+  padding-top: clamp(40px, 6vw, 72px);
+}
+.nf-note {
+  color: var(--accent);
+  rotate: -3deg;
+  width: fit-content;
+  margin: 0 0 8px;
+}
+.nf-mess {
+  position: relative;
+  height: 520px;
+  border: 2px dashed var(--line);
+  border-radius: 28px;
+}
+.nf-mess .ph-stickers {
+  position: absolute;
+  inset: 0;
+}
+.nf-mess .nf-sticker {
+  position: absolute;
+  width: clamp(130px, 13vw, 180px);
+}
+.nf-mess .nf-sticker .ph-sticker-img {
+  aspect-ratio: 4 / 3;
+}
+.nf-mess.can-drag {
+  cursor: default;
+}
+@media (max-width: 900px) {
+  .nf-mess {
+    height: auto;
+    padding: 18px;
+  }
+  .nf-mess .ph-stickers {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .nf-mess .nf-sticker {
+    position: static;
+    width: min(40%, 160px);
+  }
+}
+
+/* Footer wordmark letters you can knock about (FooterWord.tsx). */
+.fw-l {
+  display: inline-block;
+  translate: var(--kx, 0px) var(--ky, 0px);
+  rotate: var(--kr, 0deg);
+  transition:
+    translate 0.7s cubic-bezier(0.3, 1.7, 0.4, 1),
+    rotate 0.7s cubic-bezier(0.3, 1.7, 0.4, 1);
 }

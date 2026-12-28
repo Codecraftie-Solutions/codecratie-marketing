@@ -9,20 +9,24 @@ import { useEffect, useRef } from "react";
  * drag the click is swallowed. Touch is left alone, so a finger on a
  * sticker still scrolls the page, and the links work by keyboard as before.
  */
-export function StickerDrag() {
+export function StickerDrag({ stay = false }: { stay?: boolean } = {}) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const card = ref.current?.closest<HTMLElement>(".ph-card");
+    const card = ref.current?.closest<HTMLElement>(".ph-card, [data-drag-area]");
     if (!card) return;
-    let active: { el: HTMLElement; id: number; x: number; y: number; lastX: number; moved: boolean } | null = null;
+    let active: { el: HTMLElement; id: number; x: number; y: number; ox: number; oy: number; lastX: number; moved: boolean } | null = null;
+    let top = 10;
     let swallowClick = false;
 
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "touch" || e.button !== 0) return;
       const el = (e.target as Element).closest<HTMLElement>(".ph-stickers .ph-sticker");
       if (!el || !card.contains(el)) return;
-      active = { el, id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, moved: false };
+      // With `stay`, each sticker remembers where it was last dropped.
+      const ox = stay ? Number(el.dataset.ox ?? 0) : 0;
+      const oy = stay ? Number(el.dataset.oy ?? 0) : 0;
+      active = { el, id: e.pointerId, x: e.clientX, y: e.clientY, ox, oy, lastX: e.clientX, moved: false };
       swallowClick = false;
     };
     const onMove = (e: PointerEvent) => {
@@ -38,18 +42,26 @@ export function StickerDrag() {
       // Lean into the direction of travel, like a card held at the top.
       const lean = Math.max(-14, Math.min(14, (e.clientX - active.lastX) * 0.9));
       active.lastX = e.clientX;
-      active.el.style.setProperty("--dx", `${dx}px`);
-      active.el.style.setProperty("--dy", `${dy}px`);
+      active.el.style.setProperty("--dx", `${active.ox + dx}px`);
+      active.el.style.setProperty("--dy", `${active.oy + dy}px`);
       active.el.style.setProperty("--lean", `${lean}deg`);
     };
     const onUp = (e: PointerEvent) => {
       if (!active || e.pointerId !== active.id) return;
-      const { el, moved } = active;
+      const { el, moved, ox, oy, x, y } = active;
       active = null;
       if (!moved) return;
       swallowClick = true;
       card.classList.add("dragged");
       el.classList.remove("dragging");
+      if (stay) {
+        // Leave it where it was dropped, on top of the others.
+        el.dataset.ox = String(ox + e.clientX - x);
+        el.dataset.oy = String(oy + e.clientY - y);
+        el.style.setProperty("--lean", "0deg");
+        el.style.zIndex = String(++top);
+        return;
+      }
       el.classList.add("springing");
       el.style.setProperty("--dx", "0px");
       el.style.setProperty("--dy", "0px");
@@ -84,7 +96,7 @@ export function StickerDrag() {
       card.removeEventListener("dragstart", onDragStart);
       card.classList.remove("can-drag");
     };
-  }, []);
+  }, [stay]);
 
   return <span ref={ref} hidden />;
 }

@@ -5,6 +5,7 @@ import { budgets, formDefaults, serviceOptions, stages, timelines } from "@/lib/
 import { validateInquiry, type InquiryErrors } from "@/lib/contact/schema";
 import { Field, aria } from "@/components/ui/Field";
 import { site } from "@/lib/constants/site";
+import { Confetti } from "@/components/contact/Confetti";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -44,8 +45,15 @@ export function ProjectForm() {
 
   if (status === "success")
     return (
-      <div id="done" className="notice" role="status" tabIndex={-1} ref={(el) => el?.focus()} style={{ display: "block" }}>
-        <strong>Thanks.</strong> We&apos;ve received your project details. We&apos;ll review the requirement and get back to you.
+      <div id="done" className="notice notice-done" role="status" tabIndex={-1} ref={(el) => el?.focus()}>
+        <Confetti />
+        <p className="notice-big">Sent!</p>
+        <p>
+          <strong>Thanks.</strong> We&apos;ve received your project details. We&apos;ll review the requirement and get back to you.
+        </p>
+        <p className="ph-hand" aria-hidden="true">
+          talk soon ✦
+        </p>
       </div>
     );
 
