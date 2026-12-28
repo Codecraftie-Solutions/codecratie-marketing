@@ -2770,3 +2770,137 @@ html.motion .notice-done {
     translate 0.7s cubic-bezier(0.3, 1.7, 0.4, 1),
     rotate 0.7s cubic-bezier(0.3, 1.7, 0.4, 1);
 }
+
+/* ── Dropdowns (components/ui/Select.tsx) ─────────────────────────────────
+   The button looks like the inputs; the list opens as an outlined card with
+   a hard shadow, the hovered or keyboard-active option in lime and a tick on
+   the chosen one. */
+.dd {
+  position: relative;
+}
+.dd-btn {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  font: 400 1rem/1.3 var(--font-sans), sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.dd-btn:hover {
+  border-color: var(--muted);
+}
+.dd-btn:focus-visible,
+.dd.is-open .dd-btn {
+  outline: none;
+  border-color: var(--edge);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 70%, transparent);
+}
+.dd-btn[aria-invalid="true"] {
+  border-color: #c2362f;
+}
+.dd-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dd-chev {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.dd.is-open .dd-chev {
+  rotate: 180deg;
+}
+.dd-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--edge);
+  border-radius: 18px;
+  box-shadow: 6px 8px 0 var(--edge);
+  transform-origin: top center;
+}
+.dd.is-up .dd-list {
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform-origin: bottom center;
+}
+html.motion .dd.is-open .dd-list {
+  animation: dd-pop 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes dd-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -6px;
+  }
+}
+.dd-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.97rem;
+}
+.dd-opt.is-active {
+  background: var(--lime);
+  color: #0e1f24;
+}
+.dd-opt.is-selected {
+  font-weight: 600;
+}
+.dd-check {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.dd-opt.is-selected .dd-check {
+  opacity: 1;
+}
+.dd-group + .dd-group,
+.dd-group + .dd-opt {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.dd-group-label {
+  display: block;
+  padding: 8px 12px 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

@@ -6,6 +6,7 @@ import { validateInquiry, type InquiryErrors } from "@/lib/contact/schema";
 import { Field, aria } from "@/components/ui/Field";
 import { site } from "@/lib/constants/site";
 import { Confetti } from "@/components/contact/Confetti";
+import { Select } from "@/components/ui/Select";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -68,21 +69,22 @@ export function ProjectForm() {
         <Field id="build" label="What are you trying to build?" error={e.build} full><textarea id="build" name="build" required {...aria("build", e.build)} /></Field>
         <Field id="problem" label="What problem are you trying to solve?" error={e.problem} full><textarea id="problem" name="problem" {...aria("problem", e.problem)} /></Field>
         <Field id="stage" label="Current stage" error={e.stage}>
-          <select id="stage" name="stage" defaultValue={formDefaults.stage} {...aria("stage", e.stage)}>{stages.map((o) => <option key={o}>{o}</option>)}</select>
+          <Select id="stage" name="stage" items={[...stages]} defaultValue={formDefaults.stage} {...aria("stage", e.stage)} />
         </Field>
         <Field id="service" label="Service" error={e.service}>
-          <select id="service" name="service" defaultValue={formDefaults.service} {...aria("service", e.service)}>
-            {serviceOptions.map((g) => (
-              <optgroup key={g.label} label={g.label}>{g.options.map((o) => <option key={o}>{o}</option>)}</optgroup>
-            ))}
-            <option>Not sure</option>
-          </select>
+          <Select
+            id="service"
+            name="service"
+            items={[...serviceOptions.map((g) => ({ label: g.label, options: [...g.options] })), "Not sure"]}
+            defaultValue={formDefaults.service}
+            {...aria("service", e.service)}
+          />
         </Field>
         <Field id="timeline" label="Timeline" error={e.timeline}>
-          <select id="timeline" name="timeline" defaultValue={formDefaults.timeline} {...aria("timeline", e.timeline)}>{timelines.map((o) => <option key={o}>{o}</option>)}</select>
+          <Select id="timeline" name="timeline" items={[...timelines]} defaultValue={formDefaults.timeline} {...aria("timeline", e.timeline)} />
         </Field>
         <Field id="budget" label="Budget" error={e.budget}>
-          <select id="budget" name="budget" defaultValue={formDefaults.budget} {...aria("budget", e.budget)}>{budgets.map((o) => <option key={o}>{o}</option>)}</select>
+          <Select id="budget" name="budget" items={[...budgets]} defaultValue={formDefaults.budget} {...aria("budget", e.budget)} />
         </Field>
         <Field id="more" label="Additional information" error={e.more} full><textarea id="more" name="more" {...aria("more", e.more)} /></Field>
         <div aria-hidden="true" className="hp">
