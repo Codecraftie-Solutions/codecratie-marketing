@@ -14,8 +14,8 @@ export const site = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@codecraftie.com",
   /** WhatsApp only: not published as a phone line. */
   whatsapp: {
-    display: "+234 810 727 8841",
-    url: `https://wa.me/2348107278841?text=${encodeURIComponent("Hello Code-Craftie, I'd like to talk about a project.")}`,
+    display: "+234 708 192 3329",
+    url: `https://wa.me/2347081923329?text=${encodeURIComponent("Hello Code-Craftie, I'd like to talk about a project.")}`,
   },
   /** Only add profiles that exist. */
   social: [
